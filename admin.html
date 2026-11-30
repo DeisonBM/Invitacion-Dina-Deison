@@ -59,6 +59,11 @@
             background: #fff
         }
 
+        input[type=checkbox] {
+            width: auto;
+            margin-right: 6px
+        }
+
         textarea {
             min-height: 90px
         }
@@ -106,6 +111,14 @@
             background: #788886;
             color: #fff;
             border-color: #788886
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px
         }
 
         .stats {
@@ -272,13 +285,19 @@
             <form id="login-form">
                 <input id="pass" type="password" placeholder="Clave de administrador" autocomplete="current-password"
                     required />
+                <label style="display:block;margin-top:10px;font-size:13px" class="muted">
+                    <input id="remember" type="checkbox" checked />Mantener sesión iniciada (30 días)
+                </label>
                 <p id="login-err" style="color:#a35b52;margin:8px 0 0" hidden></p>
                 <button style="margin-top:10px;width:100%">Entrar</button>
             </form>
         </div>
 
         <div id="app" hidden>
-            <h1>Panel admin</h1>
+            <div class="topbar">
+                <h1>Panel admin</h1>
+                <button class="ghost" id="logout" type="button">Cerrar sesión</button>
+            </div>
             <div class="stats" id="stats"></div>
             <div class="tabs">
                 <button class="on" data-tab="inv">Invitados</button>
@@ -359,6 +378,21 @@
         let pass = ''
         let data = { invitados: [], fotos: {}, galeria: [] }
 
+        // ---------- Sesión persistente (30 días, se renueva cada vez que entras) ----------
+        const SESSION_KEY = 'dd_admin_session'
+        const SESSION_DAYS = 30
+        const saveSession = () => {
+            try { localStorage.setItem(SESSION_KEY, JSON.stringify({ pass, exp: Date.now() + SESSION_DAYS * 86400000 })) } catch { }
+        }
+        const loadSession = () => {
+            try {
+                const s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null')
+                if (s && s.pass && s.exp > Date.now()) return s.pass
+            } catch { }
+            return ''
+        }
+        const clearSession = () => { try { localStorage.removeItem(SESSION_KEY) } catch { } }
+
         const toast = (t) => {
             const m = $('#msg'); m.textContent = t; m.style.display = 'block'
             clearTimeout(toast.t); toast.t = setTimeout(() => (m.style.display = 'none'), 2600)
@@ -378,11 +412,10 @@
 
         const refresh = async () => { data = await api({ action: 'list' }); render() }
 
-        // El link se arma solo: la carpeta donde está este admin.html (donde también está index.html)
-        // URL pública de la invitación (NO uses 127.0.0.1: WhatsApp no puede leer esa dirección)
-        const PUBLIC_URL = 'https://deisonbm.github.io/Invitacion-Dina-Deison/'
+        // URL pública de la invitación (dominio propio, NO uses 127.0.0.1: WhatsApp no puede leer esa dirección)
+        const PUBLIC_URL = 'https://invitacion-boda-dina-y-deison.online/'
         // Si cambias la imagen de vista previa, sube este número para que WhatsApp la vuelva a leer
-        const PREVIEW_VERSION = '1'
+        const PREVIEW_VERSION = '2'
         const linkOf = (c) => PUBLIC_URL + '?i=' + encodeURIComponent(c) + '&v=' + PREVIEW_VERSION
 
         const render = () => {
@@ -460,16 +493,46 @@
             img.onerror = rej; img.src = u
         })
 
+        const showApp = () => { $('#login').hidden = true; $('#app').hidden = false }
+        const showLogin = (msg) => {
+            $('#app').hidden = true; $('#login').hidden = false
+            if (msg) { $('#login-err').hidden = false; $('#login-err').textContent = msg }
+        }
+
         $('#login-form').addEventListener('submit', async (e) => {
             e.preventDefault()
             pass = $('#pass').value
             try {
                 await refresh()
-                $('#login').hidden = true; $('#app').hidden = false
+                if ($('#remember').checked) saveSession(); else clearSession()
+                showApp()
             } catch (err) {
                 $('#login-err').hidden = false; $('#login-err').textContent = err.message
             }
         })
+
+        $('#logout').addEventListener('click', () => {
+            clearSession()
+            pass = ''
+            $('#pass').value = ''
+            $('#login-err').hidden = true
+            showLogin()
+        })
+
+        // Entrada automática si hay una sesión guardada
+        ;(async () => {
+            const saved = loadSession()
+            if (!saved) return
+            pass = saved
+            try {
+                await refresh()
+                saveSession() // renueva los 30 días
+                showApp()
+            } catch (err) {
+                if (err.message === 'Clave incorrecta') { clearSession(); pass = ''; showLogin('La clave cambió. Vuelve a entrar.') }
+                else showLogin('No pudimos conectar. Revisa tu internet y recarga la página.')
+            }
+        })()
 
         document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => {
             document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x === b))
