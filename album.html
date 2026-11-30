@@ -9,12 +9,15 @@
   <title>Álbum · Dina &amp; Deison</title>
   <meta name="description" content="Todas las fotos del gran día de Dina &amp; Deison. #DinaYDeison2027" />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://invitacion-boda-dina-y-deison.online/album.html" />
   <meta property="og:title" content="Álbum de Dina &amp; Deison" />
   <meta property="og:description" content="Todas las fotos del gran día. #DinaYDeison2027" />
-  <meta property="og:image" content="https://deisonbm.github.io/Invitacion-Dina-Deison/imagenes/prevista.png" />
+  <meta property="og:image" content="https://invitacion-boda-dina-y-deison.online/imagenes/prevista.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://deisonbm.github.io/Invitacion-Dina-Deison/imagenes/prevista.png" />
-  <link rel="icon" href="data:," />
+  <meta name="twitter:image" content="https://invitacion-boda-dina-y-deison.online/imagenes/prevista.jpg" />
   <link rel="stylesheet" href="./css/styles.css" />
   <style>
     html { scroll-snap-type: none; }
@@ -31,6 +34,7 @@
       background: transparent; color: var(--ink); cursor: pointer; text-decoration: none;
     }
     .actions button:hover, .actions a:hover { border-color: var(--ink); }
+    .actions button:disabled { opacity: .5; cursor: wait; }
     .grid { columns: 3 220px; column-gap: 10px; margin-top: 30px; }
     .grid button { display: block; width: 100%; margin: 0 0 10px; padding: 0; border: 0; border-radius: 6px;
       background: #dcd7c9; cursor: zoom-in; overflow: hidden; break-inside: avoid; min-height: 120px; }
@@ -56,6 +60,7 @@
     <p class="tag">#DinaYDeison2027</p>
     <p class="count" id="count">Cargando fotos…</p>
     <div class="actions">
+      <button type="button" id="refresh">Actualizar</button>
       <button type="button" id="share-fb">Compartir en Facebook</button>
       <button type="button" id="share-ig">Compartir en Instagram</button>
       <button type="button" id="share-copy">Copiar enlace</button>
@@ -79,7 +84,8 @@
   <div id="toast" role="status" aria-live="polite" hidden></div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbwvyKq4ugHS4VrkGeFT9oqJRhbC5tduY3Jbkn1iHPpgalx_0vfzq-vCfi_rUDHUrxPv/exec'
+    // MISMA URL de Apps Script que usan index.html (script.js) y admin.html
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxREzXRg5HZQXWG-29YVXTlVQMRwvTuwtMg-_OK0BY1_olM5qmoB3nGnT8ToZ6EaNY/exec'
     const $ = (s) => document.querySelector(s)
     const pageUrl = location.origin + location.pathname
     let fotos = []
@@ -114,8 +120,13 @@
       toast('Enlace copiado. Pégalo en Instagram (historia, mensaje o biografía).')
     }
 
+    // Dirección alternativa si la principal (lh3.googleusercontent.com) falla
+    const driveThumb = (p, w) => 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(p.id) + '&sz=w' + w
+
     const getFile = async (p) => {
-      const blob = await (await fetch(p.url)).blob()
+      let blob
+      try { blob = await (await fetch(p.url)).blob() }
+      catch { blob = await (await fetch(driveThumb(p, 1600))).blob() }
       return new File([blob], 'dina-deison-' + p.id.slice(0, 6) + '.jpg', { type: blob.type || 'image/jpeg' })
     }
 
@@ -143,8 +154,16 @@
 
     const show = (i) => {
       cur = (i + fotos.length) % fotos.length
-      $('#lb-img').src = fotos[cur].url
-      $('#lb-img').alt = 'Foto ' + (cur + 1) + ' de ' + fotos.length
+      const p = fotos[cur]
+      const lb = $('#lb-img')
+      let tries = 0
+      lb.onerror = () => {
+        tries += 1
+        if (tries === 1) lb.src = driveThumb(p, 1600)
+        else if (tries === 2) lb.src = p.thumb
+      }
+      lb.src = p.url
+      lb.alt = 'Foto ' + (cur + 1) + ' de ' + fotos.length
     }
     const openLb = (i) => { show(i); $('#lb').hidden = false; document.body.style.overflow = 'hidden' }
     const closeLb = () => { $('#lb').hidden = true; document.body.style.overflow = '' }
@@ -160,7 +179,15 @@
         im.alt = 'Foto del álbum ' + (i + 1)
         im.loading = 'lazy'
         im.decoding = 'async'
+        let tries = 0
         im.onload = () => im.classList.add('on')
+        im.onerror = () => {
+          tries += 1
+          // 1) miniatura de Drive, 2) la foto grande, 3) reintento tras 4 s (Drive tarda un poco en publicar)
+          if (tries === 1) im.src = driveThumb(p, 600)
+          else if (tries === 2) im.src = p.url
+          else if (tries === 3) setTimeout(() => { im.src = p.thumb + (p.thumb.includes('?') ? '&' : '?') + 'r=' + Date.now() }, 4000)
+        }
         im.src = p.thumb
         b.append(im)
         b.addEventListener('click', () => openLb(i))
@@ -169,6 +196,42 @@
       $('#count').textContent = fotos.length + (fotos.length === 1 ? ' foto' : ' fotos')
     }
 
+    const loadAlbum = async () => {
+      const empty = $('#empty')
+      const btn = $('#refresh')
+      btn.disabled = true
+      empty.hidden = true
+      $('#count').textContent = 'Cargando fotos…'
+      try {
+        const ctrl = new AbortController()
+        const timer = setTimeout(() => ctrl.abort(), 25000)
+        const res = await fetch(API_URL + '?action=album&t=' + Date.now(), { signal: ctrl.signal })
+        clearTimeout(timer)
+        const data = await res.json()
+        if (!Array.isArray(data.fotos)) {
+          console.error('Respuesta sin "fotos". Respuesta recibida:', data,
+            '→ Vuelve a implementar el Apps Script como "Nueva versión".')
+          throw new Error('sin-fotos')
+        }
+        fotos = data.fotos
+        if (!fotos.length) {
+          $('#grid').innerHTML = ''
+          $('#count').textContent = ''
+          empty.hidden = false
+          empty.textContent = 'Todavía no hay fotos. Después del gran día, aquí aparecerán todas las que suban los invitados con la cámara de la invitación.'
+        } else {
+          render()
+        }
+      } catch (err) {
+        console.error(err)
+        $('#count').textContent = ''
+        empty.hidden = false
+        empty.textContent = 'No pudimos cargar el álbum. Revisa tu conexión y toca "Actualizar".'
+      }
+      btn.disabled = false
+    }
+
+    $('#refresh').addEventListener('click', loadAlbum)
     $('#share-fb').addEventListener('click', shareFacebook)
     $('#share-ig').addEventListener('click', shareNativeLink)
     $('#share-copy').addEventListener('click', copyLink)
@@ -185,28 +248,7 @@
       if (e.key === 'ArrowRight') show(cur + 1)
     })
 
-    ;(async () => {
-      const empty = $('#empty')
-      try {
-        const ctrl = new AbortController()
-        setTimeout(() => ctrl.abort(), 20000)
-        const res = await fetch(API_URL + '?action=album', { signal: ctrl.signal })
-        const data = await res.json()
-        fotos = data.fotos || []
-        if (!fotos.length) {
-          $('#count').textContent = ''
-          empty.hidden = false
-          empty.textContent = 'Todavía no hay fotos. Después del gran día, aquí aparecerán todas las que suban los invitados con la cámara de la invitación.'
-          return
-        }
-        render()
-      } catch (err) {
-        console.error(err)
-        $('#count').textContent = ''
-        empty.hidden = false
-        empty.textContent = 'No pudimos cargar el álbum. Revisa tu conexión y recarga la página.'
-      }
-    })()
+    loadAlbum()
   </script>
 </body>
 
