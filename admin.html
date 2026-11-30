@@ -289,7 +289,8 @@
                 <div class="card">
                     <strong>Agregar invitados</strong>
                     <p style="margin:4px 0 8px" class="muted">Uno por línea: <code>Nombre, cupos</code> (ej.
-                        <code>Juan Pérez, 2</code>)</p>
+                        <code>Juan Pérez, 2</code>)
+                    </p>
                     <textarea id="bulk" placeholder="Juan Pérez, 2&#10;María Gómez, 4&#10;Carlos Ruiz, 1"></textarea>
                     <div class="row" style="margin-top:8px"><button id="add-btn">Crear invitados</button></div>
                 </div>
@@ -378,7 +379,11 @@
         const refresh = async () => { data = await api({ action: 'list' }); render() }
 
         // El link se arma solo: la carpeta donde está este admin.html (donde también está index.html)
-        const linkOf = (c) => new URL('./?i=' + encodeURIComponent(c), location.href).href
+        // URL pública de la invitación (NO uses 127.0.0.1: WhatsApp no puede leer esa dirección)
+        const PUBLIC_URL = 'https://deisonbm.github.io/Invitacion-Dina-Deison/'
+        // Si cambias la imagen de vista previa, sube este número para que WhatsApp la vuelva a leer
+        const PREVIEW_VERSION = '1'
+        const linkOf = (c) => PUBLIC_URL + '?i=' + encodeURIComponent(c) + '&v=' + PREVIEW_VERSION
 
         const render = () => {
             const inv = data.invitados
@@ -393,7 +398,7 @@
 
             $('#rows').innerHTML = inv.map((g) => {
                 const cls = g.estado === 'Confirmado' ? 'Confirmado' : g.estado === 'Pendiente' ? 'Pendiente' : 'noasiste'
-                const wa = `https://wa.me/?text=${encodeURIComponent(`Hola ${g.nombre}, te invitamos a la boda de Dina y Deison 💍 Aquí está tu invitación personal: ${linkOf(g.codigo)}`)}`
+                const wa = `https://wa.me/?text=${encodeURIComponent(`Hola ${g.nombre}, te invitamos a la boda de Dina y Deison 💍 Aquí está tu invitación personal:\n${linkOf(g.codigo)}`)}`
                 return `<tr>
       <td><strong>${esc(g.nombre)}</strong></td>
       <td>${g.cupos}</td>
