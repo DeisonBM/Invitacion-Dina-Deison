@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f4f0e7" />
+  <meta name="description"
+    content="Dina &amp; Deison se casan el 23 de enero de 2027 en Armonía Club, Sincelejo. Acompáñanos a celebrar." />
+    <link rel="icon" type="image/png" sizes="32x32" href="./imagenes/icono.png">
+  <title>Dina &amp; Deison · 23.01.2027</title>
+
+  <!-- Vista previa al compartir por WhatsApp (ruta relativa: toma el dominio automáticamente) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:site_name" content="Dina &amp; Deison" />
+  <meta property="og:title" content="Dina &amp; Deison · ¡Nos casamos!" />
+  <meta property="og:description" content="Sábado 23 de enero de 2027 · Armonía Club, Sincelejo. Abre tu invitación." />
+  <meta property="og:image" content="imagenes/prevista.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="data:," />
+  <link rel="preload" as="image" href="./imagenes/foto-1.jpg" fetchpriority="high" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script src="./js/script.js" defer></script>
+</head>
+
+<body>
+  <div class="intro" id="intro" role="button" tabindex="0"
+    aria-label="Toca la pantalla para reproducir el video y abrir el sobre">
+    <video class="intro-video" id="envelope-video" muted playsinline preload="auto" aria-hidden="true">
+      <source src="./media/whatsapp-envelope.mp4" type="video/mp4" />
+    </video>
+    <p class="cover-prompt" id="cover-prompt" aria-hidden="true">Haz clic para abrir</p>
+  </div>
+
+  <div class="invitation is-hidden" id="invitation" aria-hidden="true" inert>
+    <button class="music-toggle" id="music-toggle" type="button" aria-label="Reproducir música de fondo"
+      aria-pressed="false">
+      <span class="music-note-icon" aria-hidden="true">♪</span><span class="sr-only" id="music-label">Reproducir
+        música</span>
+    </button>
+    <audio id="background-music" src="./musica/cancion.mp3" preload="auto" loop></audio>
+    <main>
+      <section class="welcome-section invitation-section" id="inicio" aria-labelledby="couple-names">
+        <div class="cover-photo photo-reveal-frame" id="first-photo-frame">
+          <img class="portrait-photo" data-slot="portada" src="./imagenes/foto-1.jpg"
+            alt="Dina y Deison abrazados durante su sesión de fotos al aire libre" fetchpriority="high"
+            decoding="async" />
+          <video class="corner-source" id="corner-source" muted loop playsinline preload="auto" aria-hidden="true">
+            <source src="./media/flores-esquina.mp4" type="video/mp4" />
+          </video>
+          <canvas class="corner-flower corner-flower-tl" aria-hidden="true"></canvas>
+          <canvas class="corner-flower corner-flower-tr" aria-hidden="true"></canvas>
+          <canvas class="corner-flower corner-flower-bl" aria-hidden="true"></canvas>
+          <canvas class="corner-flower corner-flower-br" aria-hidden="true"></canvas>
+          <div class="cover-shade"></div>
+
+
+        </div>
+        <div class="welcome-content">
+          <p class="section-kicker section-kicker-light"><span></span>Con mucha ilusión<span></span></p>
+          <h1 id="couple-names">Dina V <i>&amp;</i> Deison B</h1>
+          <p class="welcome-callout">¡Nos casamos!</p>
+          <p class="date-lockup">23 <span>·</span> 01 <span>·</span> 2027</p>
+          <p class="host-note">Con la bendición de nuestras familias</p>
+          <a class="scroll-cue" href="#cuenta-regresiva"><span></span>Desliza para continuar</a>
+        </div>
+      </section>
+      <div class="section-divider divider-to-paper" aria-hidden="true"><img class="divider-paper"
+          src="./imagenes/divisor-inverso.png" alt="" /></div>
+
+      <section class="countdown-section invitation-section reveal" id="cuenta-regresiva"
+        aria-labelledby="countdown-title">
+        <p class="section-kicker section-kicker-light"><span></span>Cada segundo cuenta<span></span></p>
+        <h2 id="countdown-title">Falta <i>poco</i></h2>
+        <p class="section-lead">Para el día en que empieza nuestra nueva aventura.</p>
+        <div class="countdown" aria-label="Cuenta regresiva hasta la boda">
+          <div><strong id="days">—</strong><span>días</span></div><i>:</i>
+          <div><strong id="hours">—</strong><span>horas</span></div><i>:</i>
+          <div><strong id="minutes">—</strong><span>min</span></div><i>:</i>
+          <div><strong id="seconds">—</strong><span>seg</span></div>
+        </div>
+        <p class="countdown-date">Sábado 23 de enero de 2027 · 5:00 p. m.</p>
+      </section>
+      <div class="section-divider divider-to-sage divider-flip" aria-hidden="true"><img class="divider-paper"
+          src="./imagenes/divisor-inverso.png" alt="" /></div>
+
+      <section class="story-section invitation-section reveal" id="historia" aria-labelledby="story-title">
+        <div class="section-backdrop section-backdrop-story" aria-hidden="true"></div>
+        <div class="section-content story-content">
+          <p class="section-kicker section-kicker-light"><span></span>Capítulo uno<span></span></p>
+          <h2 id="story-title">Nuestra <i>historia</i></h2>
+          <p class="section-lead">Dos caminos, muchos momentos y una decisión para toda la vida.</p>
+          <div class="story-timeline">
+            <article class="story-moment"><span class="moment-number">01</span>
+              <div>
+                <h3>El comienzo</h3>
+                <p>El primer capítulo de nuestra historia, contado con nuestras propias palabras muy pronto.</p>
+              </div>
+            </article>
+            <article class="story-moment"><span class="moment-number">02</span>
+              <div>
+                <h3>La gran pregunta</h3>
+                <p>Un recuerdo especial que añadiremos aquí cuando compartamos nuestra historia.</p>
+              </div>
+            </article>
+            <article class="story-moment"><span class="moment-number">03</span>
+              <div>
+                <h3>Lo que viene</h3>
+                <p>Ahora queremos empezar esta nueva aventura celebrando contigo.</p>
+              </div>
+            </article>
+          </div>
+          <p class="cutlery-note">El cortejo nupcial se anunciará próximamente.</p>
+        </div>
+      </section>
+      <div class="section-divider divider-to-sage divider-flip" aria-hidden="true"><img class="divider-paper"
+          src="./imagenes/divisor-inverso.png" alt="" /></div>
+
+      <section class="story-photo-screen invitation-section reveal" id="story-photo-frame"
+        aria-label="Fotografía de Dina y Deison">
+        <img class="story-photo-image" data-slot="foto-grande" src="./imagenes/foto-3.jpg"
+          alt="Dina y Deison compartiendo un beso al aire libre" />
+        <video class="photo-reveal-video story-photo-blend" id="story-photo-blend" muted playsinline preload="auto"
+          aria-hidden="true">
+          <source src="./media/img-video-blend-alt.mp4" type="video/mp4" />
+        </video>
+        <div class="photo-caption-shade"></div>
+        <div class="full-screen-caption">
+          <p class="section-kicker section-kicker-light"><span></span>Momentos nuestros<span></span></p>
+          <h2>Y todos los que<br /><i>vienen</i></h2>
+          <p>Una vida entera de recuerdos por crear.</p>
+        </div>
+      </section>
+      <div class="section-divider divider-to-paper" aria-hidden="true"><img class="divider-paper"
+          src="./imagenes/divisor-inverso.png" alt="" /></div>
+
+      <section class="moments-section invitation-section reveal" id="nuestros-momentos" aria-labelledby="moments-title">
+        <div class="moments-backdrop"></div>
+        <div class="moments-heading">
+          <p class="section-kicker section-kicker-light"><span></span>Recuerdos que nos acompañan<span></span></p>
+          <h2 id="moments-title">Nuestros <i>momentos</i></h2>
+        </div>
+        <div class="moments-gallery" id="moments-gallery" role="region" aria-roledescription="carrusel"
+          aria-label="Galería de momentos" tabindex="0"></div>
+        <div class="moments-controls" aria-label="Controles de la galería">
+          <button type="button" id="moment-prev" aria-label="Foto anterior">‹</button>
+          <div class="moment-dots" id="moment-dots"></div>
+          <button type="button" id="moment-next" aria-label="Foto siguiente">›</button>
+        </div>
+      </section>
+      <div class="section-divider divider-to-sage divider-flip" aria-hidden="true"><img class="divider-paper"
+          src="./imagenes/divisor-inverso.png" alt="" /></div>
+
+      <section class="venue-screen venue-ceremony invitation-section reveal" id="ceremonia"
+        aria-labelledby="ceremony-title">
+        <div class="venue-backdrop venue-photo-two" aria-hidden="true"></div>
+        <div class="section-content venue-content">
+          <p class="section-kicker section-kicker-light"><span></span>Primero<span></span></p>
+          <img class="venue-icon" src="./imagenes/vestido.png" alt="" />
+          <h2 id="ceremony-title">La <i>ceremonia</i></h2>
+          <p class="venue-name">Armonía Club</p>
+          <p class="venue-detail">Ceremonia religiosa<br />Sábado 23 de enero de 2027 · 5:00 p. m.<br />Carrera 19
+            #15-78, Calle Las Flores · Sincelejo, Sucre</p>
+          <a class="location-link" href="https://maps.app.goo.gl/aNp8vuidRva4QaXo6" target="_blank" rel="noreferrer">Ver
+            ubicación <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <div class="section-divider divider-to-sage divider-flip" aria-hidden="true"><img class="divider-paper"
+          src="./imagenes/divisor-inverso.png" alt="" /></div>
+
+      <section class="venue-screen venue-reception invitation-section reveal" id="recepcion"
+        aria-labelledby="reception-title">
+        <div class="venue-backdrop venue-photo-three" aria-hidden="true"></div>
+        <div class="section-content venue-content">
+          <p class="section-kicker section-kicker-light"><span></span>Después<span></span></p>
+          <img class="venue-icon" src="./imagenes/recepcion.png" alt="" />
+          <h2 id="reception-title">La <i>recepción</i></h2>
+          <p class="venue-name">Armonía Club</p>
+          <p class="venue-detail">Al terminar la ceremonia, la celebración continúa en el mismo lugar.<br />Desde las
+            6:00 p. m. hasta las 12:00 a. m.</p>
+          <a class="location-link" href="https://maps.app.goo.gl/aNp8vuidRva4QaXo6" target="_blank" rel="noreferrer">Ver
+            ubicación <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <div class="section-divider divider-to-paper" aria-hidden="true"><img class="divider-paper"
+          src="./imagenes/divisor-inverso.png" alt="" /></div>
+
+      <section class="itinerary-screen invitation-section section-light reveal" id="itinerario"
+        aria-labelledby="itinerary-title">
+        <p class="section-kicker"><span></span>El ritmo del día<span></span></p>
+        <img class="timer-icon" src="./imagenes/reloj.png" alt="" />
+        <h2 id="itinerary-title">Un día para <i>recordar</i></h2>
+        <p class="section-lead">Así será nuestro día, hora por hora.</p>
+        <ol class="itinerary-list">
+          <li><span>01</span>
+            <p><strong>Ceremonia religiosa</strong><small>5:00 p. m.</small></p><img src="./imagenes/vestido.png"
+              alt="" />
+          </li>
+          <li><span>02</span>
+            <p><strong>Cóctel de bienvenida</strong><small>6:00 p. m.</small></p><img src="./imagenes/recepcion.png"
+              alt="" />
+          </li>
+          <li><span>03</span>
+            <p><strong>Cena y recepción</strong><small>7:00 p. m.</small></p><img src="./imagenes/comida.png" alt="" />
+          </li>
+          <li><span>04</span>
+            <p><strong>Baile y celebración</strong><small>9:00 p. m. · Cierre a las 12:00 a. m.</small></p><img
+              src="./imagenes/fiesta.png" alt="" />
+          </li>
+        </ol>
+      </section>
+      <div class="section-divider divider-to-sage divider-flip" aria-hidden="true"><img class="divider-paper"
+          src="./imagenes/divisor-inverso.png" alt="" /></div>
+
+      <section class="dress-section invitation-section reveal" id="vestimenta" aria-labelledby="dress-title">
+        <p class="section-kicker section-kicker-light"><span></span>Código de vestimenta<span></span></p>
+        <h2 id="dress-title">Ven como <i>más te guste</i></h2>
+        <p class="section-lead">Queremos que estés cómodo y que te sientas tú.</p>
+        <div class="couple-attire">
+          <article><img src="./imagenes/vestido.png" alt="" /><span>Ella, de blanco</span></article>
+          <span class="attire-and">&amp;</span>
+          <article><img src="./imagenes/corbata.png" alt="" /><span>Él, blanco y negro</span></article>
+        </div>
+        <div class="palette-note"><span class="palette-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <p><strong>Paleta sugerida</strong><br />Beige, tonos naturales y elegantes. El blanco lo reservamos para la
+            novia.</p>
+        </div>
+        <p class="dress-level">Etiqueta formal · cómodo · con tu estilo</p>
+      </section>
+      <div class="section-divider divider-to-paper" aria-hidden="true"><img class="divider-paper"
+          src="./imagenes/divisor-inverso.png" alt="" /></div>
+
+      <section class="gift-section invitation-section section-light reveal" id="regalos" aria-labelledby="gift-title">
+        <p class="section-kicker"><span></span>Un detalle de corazón<span></span></p>
+        <img class="gift-icon" src="./imagenes/regalo.png" alt="" />
+        <h2 id="gift-title">Lo más bonito<br />es <i>compartirlo</i></h2>
+        <p class="section-lead">Tu presencia es el regalo que más ilusión nos hace.</p>
+        <div class="gift-note"><strong>Lluvia de sobres</strong>
+          <p>Si deseas tener un detalle con nosotros, el día de la boda habrá un buzón para recibir tu sobre con todo
+            cariño.</p><span>Gracias por acompañarnos</span>
+        </div>
+      </section>
+      <div class="section-divider divider-to-sage divider-flip" aria-hidden="true"><img class="divider-paper"
+          src="./imagenes/divisor-inverso.png" alt="" /></div>
+
+      <section class="rsvp-section invitation-section reveal" id="confirmacion" aria-labelledby="rsvp-title">
+        <p class="section-kicker section-kicker-light"><span></span>Queremos contar contigo<span></span></p>
+        <img class="rsvp-envelope" src="./imagenes/sobre.png" alt="" />
+        <h2 id="rsvp-title">¿Nos <i>acompañas?</i></h2>
+        <p class="section-lead">Nos ayudará mucho saber si podrás compartir este día con nosotros.</p>
+        <p class="rsvp-deadline">Confirma antes del 13 de enero de 2027 · Los pases se asignan según tu invitación</p>
+        <div class="rsvp-guest" id="rsvp-guest" hidden>
+          <p class="rsvp-hello">Hola, <strong id="rsvp-name-label"></strong></p>
+          <p class="rsvp-seats">Tienes <strong id="rsvp-seats-label">0</strong> cupo(s) asignado(s)</p>
+        </div>
+        <div class="rsvp-actions" id="rsvp-actions" hidden>
+          <button type="button" class="rsvp-open" id="rsvp-open">Confirmar asistencia <span
+              aria-hidden="true">♥</span></button>
+          <button type="button" class="rsvp-decline-link" id="rsvp-decline">No podré asistir</button>
+        </div>
+        <p class="form-result" id="rsvp-result" role="status" aria-live="polite" hidden></p>
+      </section>
+      <div class="section-divider divider-to-paper" aria-hidden="true"><img class="divider-paper"
+          src="./imagenes/divisor-inverso.png" alt="" /></div>
+
+      <section class="interactive-section invitation-section section-light reveal" id="musica"
+        aria-labelledby="interactive-title">
+        <p class="section-kicker"><span></span>La banda sonora<span></span></p>
+        <img class="party-icon" src="./imagenes/fiesta.png" alt="" />
+        <h2 id="interactive-title">¿Qué canción<br />te gustaría <i>escuchar?</i></h2>
+        <p class="section-lead">Ayúdanos a crear la lista de canciones para bailar toda la noche.</p>
+        <form class="form-card light-form" id="song-form" data-copy-form="song">
+          <label for="guest-name">Tu nombre</label><input id="guest-name" name="name" autocomplete="name"
+            placeholder="¿Quién nos la recomienda?" required />
+          <label for="song-title">Canción</label><input id="song-title" name="song" placeholder="Nombre de la canción"
+            required />
+          <label for="song-artist">Artista</label><input id="song-artist" name="artist" placeholder="¿Quién la canta?"
+            required />
+          <button type="submit">Enviar canción <span aria-hidden="true">♪</span></button>
+        </form>
+        <p class="form-result" id="song-result" role="status" aria-live="polite" hidden></p>
+        <p class="music-note">La canción comienza al tocar el sobre; puedes pausarla o reanudarla con el botón.</p>
+      </section>
+      <div class="section-divider divider-to-sage divider-flip" aria-hidden="true"><img class="divider-paper"
+          src="./imagenes/divisor-inverso.png" alt="" /></div>
+
+      <section class="album-section invitation-section reveal" id="album-compartido" aria-labelledby="album-title">
+        <div class="section-backdrop section-backdrop-album" aria-hidden="true"></div>
+        <div class="section-content album-content">
+          <p class="section-kicker section-kicker-light"><span></span>Todos los recuerdos<span></span></p>
+          <button type="button" class="camera-btn" id="camera-btn" aria-label="Tomar una foto para el álbum"><svg
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path
+                d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.6a1 1 0 0 0 .8-.4l.9-1.2A1 1 0 0 1 9.6 4h4.8a1 1 0 0 1 .8.4l.9 1.2a1 1 0 0 0 .8.4h1.6A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z" />
+              <circle cx="12" cy="13" r="3.8" />
+            </svg></button>
+          <input type="file" id="camera-input" accept="image/*" capture="environment" hidden />
+          <h2 id="album-title">Un álbum<br /><i>entre todos</i></h2>
+          <p>Toca la cámara, toma una foto y se sumará a nuestro álbum del gran día.</p>
+          <span class="camera-status" id="camera-status" role="status" aria-live="polite"></span>
+          <span class="hashtag">#DinaYDeison2027 <small>Hashtag sugerido</small></span>
+          <a class="album-link" href="./album.html">Ver álbum completo <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <div class="section-divider divider-to-paper" aria-hidden="true"><img class="divider-paper"
+          src="./imagenes/divisor-inverso.png" alt="" /></div>
+
+      <section class="wishes-section invitation-section section-light reveal" id="deseos"
+        aria-labelledby="wishes-title">
+        <p class="section-kicker"><span></span>Unas palabras para guardar<span></span></p>
+        <img class="wish-flower" src="./imagenes/flor-3.png" alt="" />
+        <h2 id="wishes-title">Déjanos un <i>deseo</i></h2>
+        <p class="section-lead">Nos encantará guardar tus palabras como recuerdo de este día.</p>
+        <form class="form-card light-form" id="wish-form" data-copy-form="wish">
+          <label for="wish-name">Tu nombre</label><input id="wish-name" name="name" placeholder="¿Quién nos escribe?"
+            required />
+          <label for="wish-message">Tu mensaje</label><textarea id="wish-message" name="message" rows="3"
+            placeholder="Déjanos un deseo bonito" required></textarea>
+          <button type="submit">Enviar deseo <span aria-hidden="true">♥</span></button>
+        </form>
+        <p class="form-result" id="wish-result" role="status" aria-live="polite" hidden></p>
+      </section>
+      <div class="section-divider divider-to-sage divider-flip" aria-hidden="true"><img class="divider-paper"
+          src="./imagenes/divisor-inverso.png" alt="" /></div>
+
+      <section class="travel-section invitation-section reveal" id="viaje" aria-labelledby="travel-title">
+        <div class="section-backdrop section-backdrop-travel" aria-hidden="true"></div>
+        <div class="section-content travel-content">
+          <p class="section-kicker section-kicker-light"><span></span>Para llegar sin preocupaciones<span></span></p>
+          <h2 id="travel-title">Cómo <i>llegar</i></h2>
+          <p class="section-lead">Todo lo que necesitas para llegar sin complicaciones.</p>
+          <div class="travel-list">
+            <article><img src="./imagenes/mapa.png" alt="" />
+              <div>
+                <h3>Dirección</h3>
+                <p>Armonía Club · Carrera 19 #15-78, Calle Las Flores, Sincelejo, Sucre.</p>
+              </div>
+            </article>
+            <article><img src="./imagenes/corbata.png" alt="" />
+              <div>
+                <h3>Parqueadero</h3>
+                <p>Información de parqueadero: por confirmar.</p>
+              </div>
+            </article>
+            <article><img src="./imagenes/fiesta.png" alt="" />
+              <div>
+                <h3>Salón techado</h3>
+                <p>Todo el evento es bajo techo: ven cómodo, sin preocuparte por el clima.</p>
+              </div>
+            </article>
+          </div>
+          <a class="location-link" href="https://maps.app.goo.gl/aNp8vuidRva4QaXo6" target="_blank"
+            rel="noreferrer">Abrir en Google Maps <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <div class="section-divider divider-to-paper divider-flip" aria-hidden="true"><img class="divider-paper"
+          src="./imagenes/divisor-inverso.png" alt="" /></div>
+
+      <section class="faq-section invitation-section section-light reveal" id="preguntas" aria-labelledby="faq-title">
+        <p class="section-kicker"><span></span>Información útil<span></span></p>
+        <h2 id="faq-title">Preguntas <i>frecuentes</i></h2>
+        <div class="faq-list">
+          <details>
+            <summary>¿Pueden asistir niños?</summary>
+            <p>Tu invitación indica exactamente las personas que están invitadas.</p>
+          </details>
+          <details>
+            <summary>¿A qué hora debemos llegar?</summary>
+            <p>La ceremonia religiosa comienza a las 5:00 p. m.; te sugerimos llegar unos minutos antes. No hay hora
+              límite para sumarte a la celebración.</p>
+          </details>
+          <details>
+            <summary>¿Se podrán tomar fotos durante la ceremonia?</summary>
+            <p>Sí, puedes tomar todas las fotos que quieras durante la ceremonia.</p>
+          </details>
+          <details>
+            <summary>¿La celebración será al aire libre?</summary>
+            <p>No, el salón es techado, así que el clima no será un problema.</p>
+          </details>
+          <details>
+            <summary>¿Cómo confirmo mi asistencia?</summary>
+            <p>Usa el botón "Confirmar asistencia" de tu invitación antes del 13 de enero de 2027.</p>
+          </details>
+        </div>
+      </section>
+      <div class="section-divider divider-to-sage divider-flip" aria-hidden="true"><img class="divider-paper"
+          src="./imagenes/divisor-inverso.png" alt="" /></div>
+
+      <section class="closing-section invitation-section reveal" id="contacto" aria-labelledby="closing-title">
+
+        <p class="section-kicker section-kicker-light"><span></span>Gracias por ser parte<span></span></p>
+        <h2 id="closing-title">Nos vemos<br />en <i>Armonía</i></h2>
+        <p class="closing-date">23 de enero de 2027 · 5:00 p. m.</p>
+        <p class="closing-message">Con todo nuestro cariño,<br /><strong>Dina &amp; Deison</strong></p>
+        <div class="contact-note"><span>Contacto para el día del evento</span><strong>Datos de contacto por
+            confirmar</strong></div>
+        <a class="calendar-button"
+          href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Dina%20%26%20Deison%20%E2%80%94%20Nuestra%20boda&amp;dates=20270123T170000/20270124T000000&amp;ctz=America/Bogota&amp;details=Nos%20vemos%20en%20Armon%C3%ADa%20Club%20para%20celebrar%20juntos.&amp;location=Armon%C3%ADa%20Club%2C%20Carrera%2019%20%2315-78%2C%20Sincelejo%2C%20Sucre"
+          target="_blank" rel="noreferrer">Guardar la fecha <span aria-hidden="true">↗</span></a>
+        <footer class="site-footer"><span>D&amp;D</span><span>23 · 01 · 2027</span><a href="#inicio">Volver al inicio
+            ↑</a></footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="rsvp-modal" id="rsvp-modal" role="dialog" aria-modal="true" aria-labelledby="rsvp-modal-title" hidden>
+    <div class="rsvp-modal-backdrop" data-close></div>
+    <form class="rsvp-modal-card" id="rsvp-form">
+      <button type="button" class="rsvp-modal-close" data-close aria-label="Cerrar">×</button>
+      <p class="rsvp-modal-kicker">Confirmación</p>
+      <h3 id="rsvp-modal-title">¡Qué alegría contar contigo!</h3>
+      <p class="rsvp-modal-sub">Tienes <strong id="rsvp-modal-seats">0</strong> cupo(s) asignado(s)</p>
+
+      <div class="rsvp-modal-field" id="rsvp-seats-block">
+        <label>¿Cuántos cupos ocuparás?</label>
+        <div class="stepper">
+          <button type="button" id="seat-minus" aria-label="Menos">−</button>
+          <output id="seat-count" aria-live="polite">1</output>
+          <button type="button" id="seat-plus" aria-label="Más">+</button>
+        </div>
+      </div>
+
+      <div class="rsvp-modal-field">
+        <label for="rsvp-diet">¿Eres alérgico o tienes alguna condición alimentaria?</label>
+        <textarea id="rsvp-diet" name="diet" rows="3"
+          placeholder="Si no tienes, déjalo vacío o escribe: Ninguna"></textarea>
+      </div>
+
+      <button type="submit" class="rsvp-modal-submit" id="rsvp-submit">Confirmar asistencia</button>
+      <p class="rsvp-modal-note">Tu respuesta queda registrada y no se puede cambiar después.</p>
+    </form>
+  </div>
+</body>
+
+</html>

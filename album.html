@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f4f0e7" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./imagenes/icono.png">
+  <title>Álbum · Dina &amp; Deison</title>
+  <meta name="description" content="Todas las fotos del gran día de Dina &amp; Deison. #DinaYDeison2027" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Álbum de Dina &amp; Deison" />
+  <meta property="og:description" content="Todas las fotos del gran día. #DinaYDeison2027" />
+  <meta property="og:image" content="imagenes/prevista.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <style>
+    html {
+      scroll-snap-type: none;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 16px 90px;
+      text-align: center;
+    }
+
+    .kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 10px 0 6px;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(40px, 8vw, 68px);
+      line-height: 1.1;
+    }
+
+    .tag {
+      font-family: var(--accent);
+      font-size: 22px;
+      color: var(--sage-deep);
+      margin: 0;
+    }
+
+    .count {
+      margin: 10px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      min-height: 20px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 22px 0 0;
+    }
+
+    .actions button,
+    .actions a,
+    .lb-bar button {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 11px 18px;
+      border: 1px solid var(--sage-deep);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .actions button:hover,
+    .actions a:hover {
+      border-color: var(--ink);
+    }
+
+    .grid {
+      columns: 3 220px;
+      column-gap: 10px;
+      margin-top: 30px;
+    }
+
+    .grid button {
+      display: block;
+      width: 100%;
+      margin: 0 0 10px;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: #dcd7c9;
+      cursor: zoom-in;
+      overflow: hidden;
+      break-inside: avoid;
+      min-height: 120px;
+    }
+
+    .grid img {
+      display: block;
+      width: 100%;
+      height: auto;
+      opacity: 0;
+      transition: opacity .6s ease;
+    }
+
+    .grid img.on {
+      opacity: 1;
+    }
+
+    .empty {
+      margin: 40px auto;
+      max-width: 420px;
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    #lb {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 16px;
+      background: rgba(20, 26, 23, .95);
+    }
+
+    #lb[hidden] {
+      display: none;
+    }
+
+    #lb img {
+      max-width: 100%;
+      max-height: 74vh;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+
+    .lb-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .lb-bar button {
+      color: #fff;
+      border-color: rgba(255, 255, 255, .6);
+      font-size: 11px;
+      padding: 9px 14px;
+    }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      z-index: 60;
+      max-width: 90vw;
+      padding: 11px 18px;
+      border-radius: 8px;
+      background: #303733;
+      color: #fff;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    #toast[hidden] {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <p class="kicker">Todos los recuerdos</p>
+    <h1>Álbum de Dina &amp; Deison</h1>
+    <p class="tag">#DinaYDeison2027</p>
+    <p class="count" id="count">Cargando fotos…</p>
+    <div class="actions">
+      <button type="button" id="share-fb">Compartir en Facebook</button>
+      <button type="button" id="share-ig">Compartir en Instagram</button>
+      <button type="button" id="share-copy">Copiar enlace</button>
+      <a href="./">Volver a la invitación</a>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden></p>
+  </main>
+
+  <div id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto del álbum">
+    <img id="lb-img" alt="" />
+    <div class="lb-bar">
+      <button type="button" id="lb-prev" aria-label="Anterior">‹</button>
+      <button type="button" id="lb-fb">Facebook</button>
+      <button type="button" id="lb-ig">Instagram</button>
+      <button type="button" id="lb-dl">Guardar</button>
+      <button type="button" id="lb-next" aria-label="Siguiente">›</button>
+      <button type="button" id="lb-close">Cerrar</button>
+    </div>
+  </div>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwvyKq4ugHS4VrkGeFT9oqJRhbC5tduY3Jbkn1iHPpgalx_0vfzq-vCfi_rUDHUrxPv/exec'
+    const $ = (s) => document.querySelector(s)
+    const pageUrl = location.origin + location.pathname
+    let fotos = []
+    let cur = 0
+
+    const toast = (t) => {
+      const m = $('#toast')
+      m.textContent = t
+      m.hidden = false
+      clearTimeout(toast.t)
+      toast.t = setTimeout(() => { m.hidden = true }, 3800)
+    }
+
+    const copyLink = async () => {
+      try { await navigator.clipboard.writeText(pageUrl); toast('Enlace copiado. Pégalo donde quieras compartirlo.') }
+      catch { toast(pageUrl) }
+    }
+
+    // Facebook comparte el enlace del álbum (Facebook no permite publicar fotos directo desde una web)
+    const shareFacebook = () => window.open(
+      'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(pageUrl), '_blank', 'noopener,width=640,height=560')
+
+    // Instagram no tiene botón web: en el celular se abre el menú de compartir nativo
+    const shareNativeLink = async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'Álbum de Dina & Deison', text: 'Mira las fotos del gran día #DinaYDeison2027', url: pageUrl })
+          return
+        } catch (e) { if (e.name === 'AbortError') return }
+      }
+      await copyLink()
+      toast('Enlace copiado. Pégalo en Instagram (historia, mensaje o biografía).')
+    }
+
+    const getFile = async (p) => {
+      const blob = await (await fetch(p.url)).blob()
+      return new File([blob], 'dina-deison-' + p.id.slice(0, 6) + '.jpg', { type: blob.type || 'image/jpeg' })
+    }
+
+    const sharePhoto = async () => {
+      const p = fotos[cur]
+      try {
+        const file = await getFile(p)
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], text: '#DinaYDeison2027' })
+          return
+        }
+      } catch (e) { if (e.name === 'AbortError') return }
+      savePhoto()
+      toast('Guarda la foto y súbela a Instagram desde tu galería.')
+    }
+
+    const savePhoto = () => {
+      const a = document.createElement('a')
+      a.href = fotos[cur].url
+      a.target = '_blank'
+      a.rel = 'noopener'
+      a.download = ''
+      a.click()
+    }
+
+    const show = (i) => {
+      cur = (i + fotos.length) % fotos.length
+      $('#lb-img').src = fotos[cur].url
+      $('#lb-img').alt = 'Foto ' + (cur + 1) + ' de ' + fotos.length
+    }
+    const openLb = (i) => { show(i); $('#lb').hidden = false; document.body.style.overflow = 'hidden' }
+    const closeLb = () => { $('#lb').hidden = true; document.body.style.overflow = '' }
+
+    const render = () => {
+      const grid = $('#grid')
+      grid.innerHTML = ''
+      fotos.forEach((p, i) => {
+        const b = document.createElement('button')
+        b.type = 'button'
+        b.setAttribute('aria-label', 'Abrir foto ' + (i + 1))
+        const im = new Image()
+        im.alt = 'Foto del álbum ' + (i + 1)
+        im.loading = 'lazy'
+        im.decoding = 'async'
+        im.onload = () => im.classList.add('on')
+        im.src = p.thumb
+        b.append(im)
+        b.addEventListener('click', () => openLb(i))
+        grid.append(b)
+      })
+      $('#count').textContent = fotos.length + (fotos.length === 1 ? ' foto' : ' fotos')
+    }
+
+    $('#share-fb').addEventListener('click', shareFacebook)
+    $('#share-ig').addEventListener('click', shareNativeLink)
+    $('#share-copy').addEventListener('click', copyLink)
+    $('#lb-fb').addEventListener('click', shareFacebook)
+    $('#lb-ig').addEventListener('click', sharePhoto)
+    $('#lb-dl').addEventListener('click', savePhoto)
+    $('#lb-prev').addEventListener('click', () => show(cur - 1))
+    $('#lb-next').addEventListener('click', () => show(cur + 1))
+    $('#lb-close').addEventListener('click', closeLb)
+    document.addEventListener('keydown', (e) => {
+      if ($('#lb').hidden) return
+      if (e.key === 'Escape') closeLb()
+      if (e.key === 'ArrowLeft') show(cur - 1)
+      if (e.key === 'ArrowRight') show(cur + 1)
+    })
+
+      ; (async () => {
+        const empty = $('#empty')
+        try {
+          const ctrl = new AbortController()
+          setTimeout(() => ctrl.abort(), 20000)
+          const res = await fetch(API_URL + '?action=album', { signal: ctrl.signal })
+          const data = await res.json()
+          fotos = data.fotos || []
+          if (!fotos.length) {
+            $('#count').textContent = ''
+            empty.hidden = false
+            empty.textContent = 'Todavía no hay fotos. Después del gran día, aquí aparecerán todas las que suban los invitados con la cámara de la invitación.'
+            return
+          }
+          render()
+        } catch (err) {
+          console.error(err)
+          $('#count').textContent = ''
+          empty.hidden = false
+          empty.textContent = 'No pudimos cargar el álbum. Revisa tu conexión y recarga la página.'
+        }
+      })()
+  </script>
+</body>
+
+</html>

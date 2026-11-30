@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./imagenes/icono.png">
+    <title>Admin · Dina & Deison</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #f4f0e7;
+            color: #303733;
+            font: 14px/1.5 Arial, sans-serif
+        }
+
+        .wrap {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px 16px 60px
+        }
+
+        h1 {
+            font: 400 28px Georgia, serif;
+            margin: 0 0 4px
+        }
+
+        h2 {
+            font: 400 22px Georgia, serif;
+            margin: 30px 0 4px
+        }
+
+        .card {
+            background: #fffefa;
+            border: 1px solid #ddd8cb;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 16px
+        }
+
+        input,
+        textarea,
+        select,
+        button {
+            font: inherit
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            border: 1px solid #c9cfc8;
+            border-radius: 6px;
+            padding: 9px;
+            background: #fff
+        }
+
+        textarea {
+            min-height: 90px
+        }
+
+        button,
+        .btn {
+            background: #788886;
+            color: #fff;
+            border: 0;
+            border-radius: 6px;
+            padding: 9px 14px;
+            cursor: pointer;
+            display: inline-block
+        }
+
+        button.ghost,
+        .btn.ghost {
+            background: transparent;
+            color: #4d5b58;
+            border: 1px solid #b5beb8
+        }
+
+        button.danger {
+            background: #a35b52
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: wait
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin: 18px 0
+        }
+
+        .tabs button {
+            background: transparent;
+            color: #4d5b58;
+            border: 1px solid #b5beb8
+        }
+
+        .tabs button.on {
+            background: #788886;
+            color: #fff;
+            border-color: #788886
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 10px
+        }
+
+        .stat {
+            background: #fffefa;
+            border: 1px solid #ddd8cb;
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center
+        }
+
+        .stat b {
+            display: block;
+            font: 400 28px Georgia, serif
+        }
+
+        .tablewrap {
+            overflow-x: auto
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 8px;
+            border-bottom: 1px solid #e6e2d6;
+            vertical-align: top
+        }
+
+        th {
+            font-size: 11px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: #6b7772
+        }
+
+        .badge {
+            padding: 2px 8px;
+            border-radius: 99px;
+            font-size: 12px;
+            white-space: nowrap
+        }
+
+        .Confirmado {
+            background: #dcebdc;
+            color: #2f5d34
+        }
+
+        .Pendiente {
+            background: #f1ead2;
+            color: #7a6420
+        }
+
+        .noasiste {
+            background: #f0dcd9;
+            color: #8a3a31
+        }
+
+        .acts {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap
+        }
+
+        .acts button {
+            padding: 5px 9px;
+            font-size: 12px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 14px
+        }
+
+        .photo {
+            margin: 0
+        }
+
+        .photo img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 8px;
+            background: #ddd;
+            display: block;
+            margin-bottom: 8px
+        }
+
+        .photo small {
+            color: #6b7772;
+            display: block;
+            min-height: 34px
+        }
+
+        .row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center
+        }
+
+        .muted {
+            color: #6b7772
+        }
+
+        .gal-item {
+            position: relative
+        }
+
+        .gal-item .num {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(48, 55, 51, .8);
+            color: #fff;
+            border-radius: 99px;
+            padding: 1px 9px;
+            font-size: 12px
+        }
+
+        .gal-item .row button {
+            padding: 5px 11px
+        }
+
+        .gal-item.orig img {
+            opacity: .7
+        }
+
+        #msg {
+            position: fixed;
+            left: 50%;
+            bottom: 18px;
+            transform: translateX(-50%);
+            background: #303733;
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            display: none;
+            z-index: 9
+        }
+
+        [hidden] {
+            display: none !important
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <div id="login" class="card" style="max-width:380px;margin:80px auto">
+            <h1>Panel admin</h1>
+            <p>Dina &amp; Deison</p>
+            <form id="login-form">
+                <input id="pass" type="password" placeholder="Clave de administrador" autocomplete="current-password"
+                    required />
+                <p id="login-err" style="color:#a35b52;margin:8px 0 0" hidden></p>
+                <button style="margin-top:10px;width:100%">Entrar</button>
+            </form>
+        </div>
+
+        <div id="app" hidden>
+            <h1>Panel admin</h1>
+            <div class="stats" id="stats"></div>
+            <div class="tabs">
+                <button class="on" data-tab="inv">Invitados</button>
+                <button data-tab="fotos">Fotos</button>
+            </div>
+
+            <section id="tab-inv">
+                <div class="card">
+                    <strong>Agregar invitados</strong>
+                    <p style="margin:4px 0 8px" class="muted">Uno por línea: <code>Nombre, cupos</code> (ej.
+                        <code>Juan Pérez, 2</code>)</p>
+                    <textarea id="bulk" placeholder="Juan Pérez, 2&#10;María Gómez, 4&#10;Carlos Ruiz, 1"></textarea>
+                    <div class="row" style="margin-top:8px"><button id="add-btn">Crear invitados</button></div>
+                </div>
+                <div class="card tablewrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Invitado</th>
+                                <th>Cupos</th>
+                                <th>Estado</th>
+                                <th>Asisten</th>
+                                <th>Alergias</th>
+                                <th>Link</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rows"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="tab-fotos" hidden>
+                <h2>Recuerdos que nos acompañan</h2>
+                <p class="muted">Galería sin límite de fotos. Puedes elegir varias a la vez. Usa ◀ ▶ para cambiar el
+                    orden.</p>
+                <div class="card">
+                    <label class="btn">+ Agregar fotos<input id="gal-input" type="file" accept="image/*" multiple
+                            hidden /></label>
+                    <span id="gal-status" class="muted" style="margin-left:10px"></span>
+                </div>
+                <p id="gal-note" class="muted" hidden></p>
+                <div class="grid" id="gallery"></div>
+
+                <h2>Fotos de cada sección</h2>
+                <p class="muted">Cambia la foto de cada sección de la invitación. "Restaurar" vuelve a la foto original
+                    de tu carpeta <code>imagenes</code>.</p>
+                <div class="grid" id="photos"></div>
+            </section>
+        </div>
+    </div>
+    <div id="msg"></div>
+
+    <script>
+        const API_URL = 'https://script.google.com/macros/s/AKfycbxREzXRg5HZQXWG-29YVXTlVQMRwvTuwtMg-_OK0BY1_olM5qmoB3nGnT8ToZ6EaNY/exec'
+
+        // default = foto original de tu carpeta imagenes que se usa si no subes una nueva
+        const SLOTS = [
+            { slot: 'portada', label: 'Portada', def: 'foto-1.jpg', uses: 'Foto principal con las flores de las esquinas' },
+            { slot: 'cuenta', label: 'Cuenta regresiva', def: 'foto-5.jpg', uses: 'Fondo de "Falta poco"' },
+            { slot: 'historia', label: 'Nuestra historia', def: 'foto-2.jpg', uses: 'Fondo de "Nuestra historia"' },
+            { slot: 'foto-grande', label: 'Foto grande', def: 'foto-3.jpg', uses: 'Pantalla completa "Y todos los que vienen"' },
+            { slot: 'ceremonia', label: 'La ceremonia', def: 'foto-4.jpg', uses: 'Fondo de la ceremonia' },
+            { slot: 'recepcion', label: 'La recepción', def: 'foto-1.jpg', uses: 'Fondo de la recepción' },
+            { slot: 'vestimenta', label: 'Código de vestimenta', def: 'foto-3.jpg', uses: 'Fondo de "Ven como más te guste"' },
+            { slot: 'regalos', label: 'Regalos', def: 'foto-10.jpg', uses: 'Fondo de "Lluvia de sobres"' },
+            { slot: 'confirmacion', label: 'Confirmación', def: 'foto-2.jpg', uses: 'Fondo de "¿Nos acompañas?"' },
+            { slot: 'album', label: 'Álbum compartido', def: 'foto-4.jpg', uses: 'Fondo de "Un álbum entre todos"' },
+            { slot: 'deseos', label: 'Deseos', def: 'foto-11.jpg', uses: 'Fondo de "Déjanos un deseo"' },
+            { slot: 'viaje', label: 'Cómo llegar', def: 'foto-5.jpg', uses: 'Fondo de "Cómo llegar"' },
+            { slot: 'preguntas', label: 'Preguntas frecuentes', def: 'foto-12.jpg', uses: 'Fondo de las preguntas' },
+            { slot: 'cierre', label: 'Cierre', def: 'foto-3.jpg', uses: 'Fondo de "Nos vemos en Armonía"' },
+        ]
+        const ORIGINAL_GALLERY = ['foto-10.jpg', 'foto-11.jpg', 'foto-12.jpg', 'foto-13.jpg', 'foto-14.jpg']
+
+        const $ = (s) => document.querySelector(s)
+        const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+        let pass = ''
+        let data = { invitados: [], fotos: {}, galeria: [] }
+
+        const toast = (t) => {
+            const m = $('#msg'); m.textContent = t; m.style.display = 'block'
+            clearTimeout(toast.t); toast.t = setTimeout(() => (m.style.display = 'none'), 2600)
+        }
+
+        const api = async (body) => {
+            const r = await fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ ...body, password: pass }),
+            })
+            const j = await r.json()
+            if (j.error === 'clave') throw new Error('Clave incorrecta')
+            if (j.error) throw new Error(j.error)
+            return j
+        }
+
+        const refresh = async () => { data = await api({ action: 'list' }); render() }
+
+        // El link se arma solo: la carpeta donde está este admin.html (donde también está index.html)
+        const linkOf = (c) => new URL('./?i=' + encodeURIComponent(c), location.href).href
+
+        const render = () => {
+            const inv = data.invitados
+            const cupos = inv.reduce((a, g) => a + g.cupos, 0)
+            const asisten = inv.filter((g) => g.estado === 'Confirmado').reduce((a, g) => a + g.asistentes, 0)
+            const no = inv.filter((g) => g.estado === 'No asistirá').length
+            const pend = inv.filter((g) => g.estado === 'Pendiente').length
+            $('#stats').innerHTML = [
+                ['Invitaciones', inv.length], ['Cupos asignados', cupos], ['Personas confirmadas', asisten],
+                ['No asisten', no], ['Sin responder', pend],
+            ].map(([k, v]) => `<div class="stat"><b>${v}</b>${k}</div>`).join('')
+
+            $('#rows').innerHTML = inv.map((g) => {
+                const cls = g.estado === 'Confirmado' ? 'Confirmado' : g.estado === 'Pendiente' ? 'Pendiente' : 'noasiste'
+                const wa = `https://wa.me/?text=${encodeURIComponent(`Hola ${g.nombre}, te invitamos a la boda de Dina y Deison 💍 Aquí está tu invitación personal: ${linkOf(g.codigo)}`)}`
+                return `<tr>
+      <td><strong>${esc(g.nombre)}</strong></td>
+      <td>${g.cupos}</td>
+      <td><span class="badge ${cls}">${esc(g.estado)}</span></td>
+      <td>${g.estado === 'Confirmado' ? g.asistentes : '—'}</td>
+      <td>${esc(g.alergias) || '—'}</td>
+      <td><div class="acts">
+        <button data-act="copy" data-code="${esc(g.codigo)}">Copiar link</button>
+        <a class="btn ghost" style="padding:5px 9px;font-size:12px;text-decoration:none" href="${wa}" target="_blank" rel="noreferrer">WhatsApp</a>
+        ${g.estado !== 'Pendiente' ? `<button class="ghost" data-act="reset" data-code="${esc(g.codigo)}">Reabrir</button>` : ''}
+        <button class="danger" data-act="del" data-code="${esc(g.codigo)}">Borrar</button>
+      </div></td></tr>`
+            }).join('') || '<tr><td colspan="6">Aún no hay invitados.</td></tr>'
+
+            renderGallery()
+
+            $('#photos').innerHTML = SLOTS.map((s) => {
+                const custom = data.fotos[s.slot]
+                return `<div class="card photo">
+      <img src="${esc(custom || `./imagenes/${s.def}`)}" alt="" onerror="this.style.opacity=.25" />
+      <strong>${s.label}</strong><small>${s.uses}</small>
+      <div class="row">
+        <label class="btn">Cambiar<input type="file" accept="image/*" hidden data-slot="${s.slot}" /></label>
+        ${custom ? `<button class="ghost" data-delfoto="${s.slot}">Restaurar</button>` : ''}
+      </div></div>`
+            }).join('')
+        }
+
+        const renderGallery = () => {
+            const g = data.galeria
+            const note = $('#gal-note')
+            if (!g.length) {
+                note.hidden = false
+                note.textContent = 'Aún no subes fotos aquí: la invitación está usando las 5 originales (foto-10 a foto-14). Cuando subas la primera, se usarán solo las que subas desde el panel.'
+                $('#gallery').innerHTML = ORIGINAL_GALLERY.map((f, i) =>
+                    `<div class="card photo gal-item orig"><span class="num">${i + 1}</span><img src="./imagenes/${f}" alt="" onerror="this.style.opacity=.25" /><small>Original (${f})</small></div>`).join('')
+                return
+            }
+            note.hidden = true
+            $('#gallery').innerHTML = g.map((p, i) => `<div class="card photo gal-item">
+    <span class="num">${i + 1}</span>
+    <img src="${esc(p.url)}" alt="" />
+    <div class="row">
+      <button class="ghost" data-gal="up" data-id="${esc(p.id)}" ${i === 0 ? 'disabled' : ''} aria-label="Mover antes">◀</button>
+      <button class="ghost" data-gal="down" data-id="${esc(p.id)}" ${i === g.length - 1 ? 'disabled' : ''} aria-label="Mover después">▶</button>
+      <button class="danger" data-gal="del" data-id="${esc(p.id)}">Quitar</button>
+    </div></div>`).join('')
+        }
+
+        const resize = (file, max = 2000) => new Promise((res, rej) => {
+            const img = new Image(); const u = URL.createObjectURL(file)
+            img.onload = () => {
+                const k = Math.min(1, max / Math.max(img.width, img.height))
+                const c = document.createElement('canvas')
+                c.width = Math.round(img.width * k); c.height = Math.round(img.height * k)
+                c.getContext('2d').drawImage(img, 0, 0, c.width, c.height)
+                URL.revokeObjectURL(u); res(c.toDataURL('image/jpeg', 0.85))
+            }
+            img.onerror = rej; img.src = u
+        })
+
+        $('#login-form').addEventListener('submit', async (e) => {
+            e.preventDefault()
+            pass = $('#pass').value
+            try {
+                await refresh()
+                $('#login').hidden = true; $('#app').hidden = false
+            } catch (err) {
+                $('#login-err').hidden = false; $('#login-err').textContent = err.message
+            }
+        })
+
+        document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => {
+            document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x === b))
+            $('#tab-inv').hidden = b.dataset.tab !== 'inv'
+            $('#tab-fotos').hidden = b.dataset.tab !== 'fotos'
+        }))
+
+        $('#add-btn').addEventListener('click', async () => {
+            const lista = $('#bulk').value.split('\n').map((l) => l.split(',')).map(([n, c]) => ({ nombre: (n || '').trim(), cupos: Number((c || '1').trim()) })).filter((x) => x.nombre)
+            if (!lista.length) return toast('Escribe al menos un invitado')
+            $('#add-btn').disabled = true
+            try { await api({ action: 'add', lista }); $('#bulk').value = ''; await refresh(); toast(`${lista.length} invitado(s) creados`) }
+            catch (err) { toast(err.message) }
+            $('#add-btn').disabled = false
+        })
+
+        $('#rows').addEventListener('click', async (e) => {
+            const b = e.target.closest('button[data-act]'); if (!b) return
+            const code = b.dataset.code
+            try {
+                if (b.dataset.act === 'copy') { await navigator.clipboard.writeText(linkOf(code)); return toast('Link copiado') }
+                if (b.dataset.act === 'reset' && confirm('¿Reabrir para que pueda responder otra vez?')) await api({ action: 'reset', codigo: code })
+                if (b.dataset.act === 'del' && confirm('¿Borrar este invitado?')) await api({ action: 'delete', codigo: code })
+                await refresh()
+            } catch (err) { toast(err.message) }
+        })
+
+        // ----- Galería: varias fotos a la vez -----
+        $('#gal-input').addEventListener('change', async (e) => {
+            const files = Array.from(e.target.files || [])
+            e.target.value = ''
+            if (!files.length) return
+            const status = $('#gal-status')
+            let ok = 0
+            for (let i = 0; i < files.length; i++) {
+                status.textContent = `Subiendo ${i + 1} de ${files.length}…`
+                try {
+                    const dataUrl = await resize(files[i])
+                    await api({ action: 'addgal', data: dataUrl.split(',')[1] })
+                    ok++
+                } catch (err) {
+                    toast(`Falló la foto ${i + 1}: ${err.message}`)
+                }
+            }
+            status.textContent = ''
+            await refresh()
+            toast(`${ok} foto(s) agregadas a la galería`)
+        })
+
+        $('#gallery').addEventListener('click', async (e) => {
+            const b = e.target.closest('button[data-gal]'); if (!b) return
+            const id = b.dataset.id
+            try {
+                if (b.dataset.gal === 'del') {
+                    if (!confirm('¿Quitar esta foto de la galería?')) return
+                    await api({ action: 'delgal', id })
+                } else {
+                    await api({ action: 'movegal', id, dir: b.dataset.gal === 'up' ? -1 : 1 })
+                }
+                await refresh()
+            } catch (err) { toast(err.message) }
+        })
+
+        // ----- Fotos de cada sección -----
+        $('#photos').addEventListener('change', async (e) => {
+            const input = e.target.closest('input[type=file]'); if (!input?.files[0]) return
+            toast('Subiendo foto…')
+            try {
+                const dataUrl = await resize(input.files[0])
+                await api({ action: 'upload', slot: input.dataset.slot, data: dataUrl.split(',')[1] })
+                await refresh(); toast('Foto actualizada')
+            } catch (err) { toast('No se pudo subir: ' + err.message) }
+        })
+
+        $('#photos').addEventListener('click', async (e) => {
+            const b = e.target.closest('button[data-delfoto]'); if (!b) return
+            if (!confirm('¿Volver a la foto original?')) return
+            try { await api({ action: 'delfoto', slot: b.dataset.delfoto }); await refresh() } catch (err) { toast(err.message) }
+        })
+    </script>
+</body>
+
+</html>
