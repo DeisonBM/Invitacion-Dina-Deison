@@ -11,183 +11,41 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Álbum de Dina &amp; Deison" />
   <meta property="og:description" content="Todas las fotos del gran día. #DinaYDeison2027" />
-  <meta property="og:image" content="imagenes/prevista.png" />
+  <meta property="og:image" content="https://deisonbm.github.io/Invitacion-Dina-Deison/imagenes/prevista.png" />
+  <meta property="og:image:secure_url" content="https://deisonbm.github.io/Invitacion-Dina-Deison/imagenes/prevista.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="./css/styles.css" />
   <style>
-    html {
-      scroll-snap-type: none;
+    html { scroll-snap-type: none; }
+    body { background: var(--paper); color: var(--ink); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 48px 16px 90px; text-align: center; }
+    .kicker { font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+    h1 { margin: 10px 0 6px; font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 8vw, 68px); line-height: 1.1; }
+    .tag { font-family: var(--accent); font-size: 22px; color: var(--sage-deep); margin: 0; }
+    .count { margin: 10px 0 0; font-size: 13px; color: var(--muted); min-height: 20px; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 22px 0 0; }
+    .actions button, .actions a, .lb-bar button {
+      font: inherit; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      padding: 11px 18px; border: 1px solid var(--sage-deep); border-radius: 999px;
+      background: transparent; color: var(--ink); cursor: pointer; text-decoration: none;
     }
-
-    body {
-      background: var(--paper);
-      color: var(--ink);
-    }
-
-    .wrap {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 48px 16px 90px;
-      text-align: center;
-    }
-
-    .kicker {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    h1 {
-      margin: 10px 0 6px;
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: clamp(40px, 8vw, 68px);
-      line-height: 1.1;
-    }
-
-    .tag {
-      font-family: var(--accent);
-      font-size: 22px;
-      color: var(--sage-deep);
-      margin: 0;
-    }
-
-    .count {
-      margin: 10px 0 0;
-      font-size: 13px;
-      color: var(--muted);
-      min-height: 20px;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin: 22px 0 0;
-    }
-
-    .actions button,
-    .actions a,
-    .lb-bar button {
-      font: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      padding: 11px 18px;
-      border: 1px solid var(--sage-deep);
-      border-radius: 999px;
-      background: transparent;
-      color: var(--ink);
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    .actions button:hover,
-    .actions a:hover {
-      border-color: var(--ink);
-    }
-
-    .grid {
-      columns: 3 220px;
-      column-gap: 10px;
-      margin-top: 30px;
-    }
-
-    .grid button {
-      display: block;
-      width: 100%;
-      margin: 0 0 10px;
-      padding: 0;
-      border: 0;
-      border-radius: 6px;
-      background: #dcd7c9;
-      cursor: zoom-in;
-      overflow: hidden;
-      break-inside: avoid;
-      min-height: 120px;
-    }
-
-    .grid img {
-      display: block;
-      width: 100%;
-      height: auto;
-      opacity: 0;
-      transition: opacity .6s ease;
-    }
-
-    .grid img.on {
-      opacity: 1;
-    }
-
-    .empty {
-      margin: 40px auto;
-      max-width: 420px;
-      font-size: 15px;
-      line-height: 1.8;
-      color: var(--muted);
-    }
-
-    #lb {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      padding: 16px;
-      background: rgba(20, 26, 23, .95);
-    }
-
-    #lb[hidden] {
-      display: none;
-    }
-
-    #lb img {
-      max-width: 100%;
-      max-height: 74vh;
-      object-fit: contain;
-      border-radius: 4px;
-    }
-
-    .lb-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-    }
-
-    .lb-bar button {
-      color: #fff;
-      border-color: rgba(255, 255, 255, .6);
-      font-size: 11px;
-      padding: 9px 14px;
-    }
-
-    #toast {
-      position: fixed;
-      left: 50%;
-      bottom: 22px;
-      transform: translateX(-50%);
-      z-index: 60;
-      max-width: 90vw;
-      padding: 11px 18px;
-      border-radius: 8px;
-      background: #303733;
-      color: #fff;
-      font-size: 13px;
-      text-align: center;
-    }
-
-    #toast[hidden] {
-      display: none;
-    }
+    .actions button:hover, .actions a:hover { border-color: var(--ink); }
+    .grid { columns: 3 220px; column-gap: 10px; margin-top: 30px; }
+    .grid button { display: block; width: 100%; margin: 0 0 10px; padding: 0; border: 0; border-radius: 6px;
+      background: #dcd7c9; cursor: zoom-in; overflow: hidden; break-inside: avoid; min-height: 120px; }
+    .grid img { display: block; width: 100%; height: auto; opacity: 0; transition: opacity .6s ease; }
+    .grid img.on { opacity: 1; }
+    .empty { margin: 40px auto; max-width: 420px; font-size: 15px; line-height: 1.8; color: var(--muted); }
+    #lb { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 14px; padding: 16px; background: rgba(20, 26, 23, .95); }
+    #lb[hidden] { display: none; }
+    #lb img { max-width: 100%; max-height: 74vh; object-fit: contain; border-radius: 4px; }
+    .lb-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .lb-bar button { color: #fff; border-color: rgba(255, 255, 255, .6); font-size: 11px; padding: 9px 14px; }
+    #toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 60; max-width: 90vw;
+      padding: 11px 18px; border-radius: 8px; background: #303733; color: #fff; font-size: 13px; text-align: center; }
+    #toast[hidden] { display: none; }
   </style>
 </head>
 
@@ -327,28 +185,28 @@
       if (e.key === 'ArrowRight') show(cur + 1)
     })
 
-      ; (async () => {
-        const empty = $('#empty')
-        try {
-          const ctrl = new AbortController()
-          setTimeout(() => ctrl.abort(), 20000)
-          const res = await fetch(API_URL + '?action=album', { signal: ctrl.signal })
-          const data = await res.json()
-          fotos = data.fotos || []
-          if (!fotos.length) {
-            $('#count').textContent = ''
-            empty.hidden = false
-            empty.textContent = 'Todavía no hay fotos. Después del gran día, aquí aparecerán todas las que suban los invitados con la cámara de la invitación.'
-            return
-          }
-          render()
-        } catch (err) {
-          console.error(err)
+    ;(async () => {
+      const empty = $('#empty')
+      try {
+        const ctrl = new AbortController()
+        setTimeout(() => ctrl.abort(), 20000)
+        const res = await fetch(API_URL + '?action=album', { signal: ctrl.signal })
+        const data = await res.json()
+        fotos = data.fotos || []
+        if (!fotos.length) {
           $('#count').textContent = ''
           empty.hidden = false
-          empty.textContent = 'No pudimos cargar el álbum. Revisa tu conexión y recarga la página.'
+          empty.textContent = 'Todavía no hay fotos. Después del gran día, aquí aparecerán todas las que suban los invitados con la cámara de la invitación.'
+          return
         }
-      })()
+        render()
+      } catch (err) {
+        console.error(err)
+        $('#count').textContent = ''
+        empty.hidden = false
+        empty.textContent = 'No pudimos cargar el álbum. Revisa tu conexión y recarga la página.'
+      }
+    })()
   </script>
 </body>
 
