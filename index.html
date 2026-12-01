@@ -25,7 +25,8 @@
   <meta property="og:image:alt" content="Dina y Deison · ¡Nos casamos! 23 de enero de 2027" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Dina &amp; Deison · ¡Nos casamos!" />
-  <meta name="twitter:description" content="Sábado 23 de enero de 2027 · Armonía Club, Sincelejo. Abre tu invitación." />
+  <meta name="twitter:description"
+    content="Sábado 23 de enero de 2027 · Armonía Club, Sincelejo. Abre tu invitación." />
   <meta name="twitter:image" content="https://invitacion-boda-dina-y-deison.online/imagenes/prevista.jpg" />
 
   <link rel="preload" as="image" href="./imagenes/foto-1.jpg" fetchpriority="high" />
@@ -63,13 +64,16 @@
           <canvas class="corner-flower corner-flower-bl" aria-hidden="true"></canvas>
           <canvas class="corner-flower corner-flower-br" aria-hidden="true"></canvas>
           <div class="cover-shade"></div>
-          
-          
+
+
         </div>
         <div class="welcome-content">
           <p class="section-kicker section-kicker-light"><span></span>Con mucha ilusión<span></span></p>
           <h1 id="couple-names">Dina V <i>&amp;</i> Deison B</h1>
-          <br><p class="welcome-callout">¡Nos casamos!</p><br>
+          <br>
+          <p class="welcome-callout">¡Nos casamos!</p><br>
+          <p class="verse">«Y si alguno prevaleciere contra uno, dos le resistirán; y cordón de tres dobleces no se
+            rompe pronto».<span>Eclesiastés 4:12 (RVR1960)</span></p>
           <p class="host-note">Con la bendición de nuestras familias</p>
           <a class="scroll-cue" href="#cuenta-regresiva"><span></span>Desliza para continuar</a>
         </div>
@@ -103,19 +107,26 @@
             <article class="story-moment"><span class="moment-number">01</span>
               <div>
                 <h3>El comienzo</h3>
-                <p>Dicen que las mejores historias empiezan cuando menos las buscas y la nuestra comenzó en la iglesia. Allí, en medio de encuentros cotidianos y charlas que cada vez queríamos alargar más, nació una amistad bonita que con el tiempo se transformó en amor. Aprendimos a conocernos de verdad, a acompañarnos en cada etapa y a volvernos el lugar seguro del otro.</p>
+                <p>Dicen que las mejores historias empiezan cuando menos las buscas y la nuestra comenzó en la iglesia.
+                  Allí, en medio de encuentros cotidianos y charlas que cada vez queríamos alargar más, nació una
+                  amistad bonita que con el tiempo se transformó en amor. Aprendimos a conocernos de verdad, a
+                  acompañarnos en cada etapa y a volvernos el lugar seguro del otro.</p>
               </div>
             </article>
             <article class="story-moment"><span class="moment-number">02</span>
               <div>
                 <h3>La gran pregunta</h3>
-                <p>Después de caminar juntos y confirmar que nuestros sueños apuntaban hacia el mismo horizonte, el 23 de enero de 2026 llegó el momento de dar el siguiente paso, con el corazón lleno de gratitud, emoción y total certeza, nos comprometimos a construir un hogar basado en el amor, el respeto y la fe.</p>
+                <p>Después de caminar juntos y confirmar que nuestros sueños apuntaban hacia el mismo horizonte, el 23
+                  de enero de 2026 llegó el momento de dar el siguiente paso, con el corazón lleno de gratitud, emoción
+                  y total certeza, nos comprometimos a construir un hogar basado en el amor, el respeto y la fe.</p>
               </div>
             </article>
             <article class="story-moment"><span class="moment-number">03</span>
               <div>
                 <h3>Lo que viene</h3>
-                <p>Este 23 de enero de 2027 comenzamos oficialmente nuestra vida como esposos y sabemos que este camino es aún más especial porque hemos estado rodeados de personas maravillosas, por eso queremos abrir este nuevo capítulo celebrando, brindando y compartiendo nuestra alegría contigo.</p>
+                <p>Este 23 de enero de 2027 comenzamos oficialmente nuestra vida como esposos y sabemos que este camino
+                  es aún más especial porque hemos estado rodeados de personas maravillosas, por eso queremos abrir este
+                  nuevo capítulo celebrando, brindando y compartiendo nuestra alegría contigo.</p>
               </div>
             </article>
           </div>
@@ -230,7 +241,8 @@
           <span class="attire-and">&amp;</span>
           <article><img src="./imagenes/corbata.png" alt="" /><span>El Novio, de blanco y negro</span></article>
         </div>
-        <div class="palette-note"><span class="palette-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <div class="palette-note"><span class="palette-dots"
+            aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
           <p><strong>Paleta sugerida</strong><br />Tu, con tonos naturales y elegantes. El blanco lo reservamos para la
             novia.</p>
         </div>
@@ -261,6 +273,7 @@
         <div class="rsvp-guest" id="rsvp-guest" hidden>
           <p class="rsvp-hello">Hola, <strong id="rsvp-name-label"></strong></p>
           <p class="rsvp-seats">Tienes <strong id="rsvp-seats-label">0</strong> cupo(s) asignado(s)</p>
+          <p class="rsvp-seats-note" id="rsvp-seats-note" hidden></p>
         </div>
         <div class="rsvp-actions" id="rsvp-actions" hidden>
           <button type="button" class="rsvp-open" id="rsvp-open">Confirmar asistencia <span
@@ -297,7 +310,13 @@
         <div class="section-backdrop section-backdrop-album" aria-hidden="true"></div>
         <div class="section-content album-content">
           <p class="section-kicker section-kicker-light"><span></span>Todos los recuerdos<span></span></p>
-          <button type="button" class="camera-btn" id="camera-btn" aria-label="Tomar una foto para el álbum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.6a1 1 0 0 0 .8-.4l.9-1.2A1 1 0 0 1 9.6 4h4.8a1 1 0 0 1 .8.4l.9 1.2a1 1 0 0 0 .8.4h1.6A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z" /><circle cx="12" cy="13" r="3.8" /></svg></button>
+          <button type="button" class="camera-btn" id="camera-btn" aria-label="Tomar una foto para el álbum"><svg
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path
+                d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.6a1 1 0 0 0 .8-.4l.9-1.2A1 1 0 0 1 9.6 4h4.8a1 1 0 0 1 .8.4l.9 1.2a1 1 0 0 0 .8.4h1.6A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z" />
+              <circle cx="12" cy="13" r="3.8" />
+            </svg></button>
           <input type="file" id="camera-input" accept="image/*" capture="environment" hidden />
           <h2 id="album-title">Un álbum<br /><i>entre todos</i></h2>
           <p>Toca la cámara, toma una foto y se sumará a nuestro álbum del gran día.</p>
@@ -391,7 +410,7 @@
           src="./imagenes/divisor-inverso.png" alt="" /></div>
 
       <section class="closing-section invitation-section reveal" id="contacto" aria-labelledby="closing-title">
-        
+
         <p class="section-kicker section-kicker-light"><span></span>Gracias por ser parte<span></span></p>
         <h2 id="closing-title">Nos vemos<br />en <i>Armonía</i></h2>
         <p class="closing-date">23 de enero de 2027 · 5:00 p. m.</p>
@@ -414,6 +433,7 @@
       <p class="rsvp-modal-kicker">Confirmación</p>
       <h3 id="rsvp-modal-title">¡Qué alegría contar contigo!</h3>
       <p class="rsvp-modal-sub">Tienes <strong id="rsvp-modal-seats">0</strong> cupo(s) asignado(s)</p>
+      <p class="rsvp-modal-note" id="rsvp-modal-note" hidden></p>
 
       <div class="rsvp-modal-field" id="rsvp-seats-block">
         <label>¿Cuántos cupos ocuparás?</label>
