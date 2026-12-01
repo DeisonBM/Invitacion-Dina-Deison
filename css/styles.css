@@ -529,6 +529,29 @@ h2 i {
     letter-spacing: .05em
 }
 
+.verse {
+    max-width: 340px;
+    margin: 16px auto 0;
+    color: #fff;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1.7;
+    text-shadow: 0 1px 2px rgba(10, 16, 13, .85), 0 0 12px rgba(10, 16, 13, .6), 0 0 26px rgba(10, 16, 13, .4)
+}
+
+.verse span {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--sans);
+    font-size: 9px;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase
+}
+
 .scroll-cue {
     display: flex;
     align-items: center;
@@ -1102,41 +1125,64 @@ h2 i {
 
 .palette-note {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 13px;
+    gap: 16px;
     max-width: 570px;
     margin: 0 auto;
     border-top: 1px solid rgba(255, 255, 255, .35);
     border-bottom: 1px solid rgba(255, 255, 255, .35);
-    padding: 16px 8px;
-    text-align: left
+    padding: 18px 8px;
+    text-align: center
 }
 
 .palette-dots {
     display: flex;
-    gap: 4px;
+    justify-content: center;
+    gap: clamp(3px, 1vw, 6px);
     flex: 0 0 auto
 }
 
 .palette-dots i {
-    width: 13px;
-    height: 34px;
-    border: 1px solid rgba(255, 255, 255, .45);
-    border-radius: 12px;
-    background: #d8cebd
+    width: clamp(12px, 3.6vw, 20px);
+    height: clamp(26px, 7.5vw, 38px);
+    border: 1px solid rgba(255, 255, 255, .55);
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(20, 27, 24, .18);
+    background: #fece9d
 }
 
 .palette-dots i:nth-child(2) {
-    background: #c0b49e
+    background: #ffb382
 }
 
 .palette-dots i:nth-child(3) {
-    background: #ece8de
+    background: #ff9176
 }
 
 .palette-dots i:nth-child(4) {
-    background: #59615d
+    background: #bc8996
+}
+
+.palette-dots i:nth-child(5) {
+    background: #616593
+}
+
+.palette-dots i:nth-child(6) {
+    background: #352436
+}
+
+.palette-dots i:nth-child(7) {
+    background: #0061a0
+}
+
+.palette-dots i:nth-child(8) {
+    background: #54c1e2
+}
+
+.palette-dots i:nth-child(9) {
+    background: #d2c4c4
 }
 
 .palette-note p {
@@ -1547,8 +1593,27 @@ h2 i {
 }
 
 .wishes-section {
-    background: linear-gradient(rgba(246, 243, 235, .93), rgba(246, 243, 235, .96)), var(--bg-deseos, url('../imagenes/foto-11.jpg')) center 37%/cover;
+    background: linear-gradient(rgba(246, 243, 235, .42), rgba(246, 243, 235, .62)), var(--bg-deseos, url('../imagenes/foto-11.jpg')) center 37%/cover;
     color: var(--ink)
+}
+
+.wishes-section .section-kicker,
+.wishes-section h2,
+.wishes-section .section-lead {
+    text-shadow: 0 1px 12px rgba(246, 243, 235, .9), 0 0 3px rgba(246, 243, 235, .7)
+}
+
+.wishes-section .section-kicker {
+    color: #46544e
+}
+
+.wishes-section .light-form label {
+    color: #3f4c46
+}
+
+.wishes-section .light-form input,
+.wishes-section .light-form textarea {
+    background: rgba(255, 255, 255, .78)
 }
 
 .wish-flower {
@@ -2786,4 +2851,26 @@ h2 i {
 
 .album-link:hover {
     border-bottom-color: #fff;
+}
+
+.album-link:hover {
+    border-bottom-color: #fff;
+}
+
+/* Aclaración de cupos */
+.rsvp-seats-note {
+    max-width: 340px;
+    margin: 8px auto 0;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.6;
+    text-shadow: 0 1px 3px rgba(18, 28, 24, .6), 0 0 14px rgba(18, 28, 24, .4)
+}
+
+.rsvp-modal-note {
+    margin: 6px 0 0;
+    color: var(--ink, #2b332e);
+    font-size: 13px;
+    line-height: 1.6
 }
