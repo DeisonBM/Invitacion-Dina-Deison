@@ -302,6 +302,8 @@
             <div class="tabs">
                 <button class="on" data-tab="inv">Invitados</button>
                 <button data-tab="fotos">Fotos</button>
+                <button data-tab="deseos">Deseos <span id="n-deseos"></span></button>
+                <button data-tab="canciones">Canciones <span id="n-canciones"></span></button>
             </div>
 
             <section id="tab-inv">
@@ -346,6 +348,32 @@
                 <p class="muted">Cambia la foto de cada sección de la invitación. "Restaurar" vuelve a la foto original
                     de tu carpeta <code>imagenes</code>.</p>
                 <div class="grid" id="photos"></div>
+            </section>
+
+            <section id="tab-deseos" hidden>
+                <h2>Deseos de los invitados</h2>
+                <p class="muted">Los mensajes que dejan en "Déjanos un deseo". Los más recientes primero.</p>
+                <div id="wishes-list"></div>
+            </section>
+
+            <section id="tab-canciones" hidden>
+                <h2>Canciones recomendadas</h2>
+                <p class="muted">Lista de canciones que sugieren los invitados para bailar.</p>
+                <div class="row" style="margin-bottom:10px"><button id="copy-songs" class="ghost" type="button">Copiar lista</button></div>
+                <div class="card tablewrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Canción</th>
+                                <th>Artista</th>
+                                <th>Sugerida por</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+                        <tbody id="songs-rows"></tbody>
+                    </table>
+                </div>
             </section>
         </div>
     </div>
@@ -447,6 +475,7 @@
             }).join('') || '<tr><td colspan="6">Aún no hay invitados.</td></tr>'
 
             renderGallery()
+            renderExtras()
 
             $('#photos').innerHTML = SLOTS.map((s) => {
                 const custom = data.fotos[s.slot]
@@ -458,6 +487,28 @@
         ${custom ? `<button class="ghost" data-delfoto="${s.slot}">Restaurar</button>` : ''}
       </div></div>`
             }).join('')
+        }
+
+        const fmtDate = (iso) => {
+            const d = new Date(iso)
+            return isNaN(d) ? '' : d.toLocaleDateString('es-CO', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+        }
+
+        const renderExtras = () => {
+            const deseos = data.deseos || []
+            const canciones = data.canciones || []
+            $('#n-deseos').textContent = deseos.length ? `(${deseos.length})` : ''
+            $('#n-canciones').textContent = canciones.length ? `(${canciones.length})` : ''
+
+            $('#wishes-list').innerHTML = deseos.map((w) => `<div class="card">
+      <strong>${esc(w.nombre)}</strong> <span class="muted" style="font-size:12px">· ${esc(fmtDate(w.fecha))}</span>
+      <p style="margin:8px 0 0;white-space:pre-wrap;line-height:1.6">${esc(w.mensaje)}</p></div>`).join('')
+                || '<div class="card muted">Aún no hay deseos.</div>'
+
+            $('#songs-rows').innerHTML = canciones.map((s, i) => `<tr>
+      <td>${i + 1}</td><td><strong>${esc(s.cancion)}</strong></td><td>${esc(s.artista)}</td>
+      <td>${esc(s.nombre)}</td><td>${esc(fmtDate(s.fecha))}</td></tr>`).join('')
+                || '<tr><td colspan="5">Aún no hay canciones sugeridas.</td></tr>'
         }
 
         const renderGallery = () => {
@@ -536,9 +587,14 @@
 
         document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => {
             document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x === b))
-            $('#tab-inv').hidden = b.dataset.tab !== 'inv'
-            $('#tab-fotos').hidden = b.dataset.tab !== 'fotos'
+            ;['inv', 'fotos', 'deseos', 'canciones'].forEach((t) => { $('#tab-' + t).hidden = b.dataset.tab !== t })
         }))
+
+        $('#copy-songs').addEventListener('click', async () => {
+            const txt = (data.canciones || []).map((s) => `${s.cancion} — ${s.artista}`).join('\n')
+            if (!txt) return toast('Aún no hay canciones')
+            try { await navigator.clipboard.writeText(txt); toast('Lista copiada') } catch { toast('No se pudo copiar') }
+        })
 
         $('#add-btn').addEventListener('click', async () => {
             const lista = $('#bulk').value.split('\n').map((l) => l.split(',')).map(([n, c]) => ({ nombre: (n || '').trim(), cupos: Number((c || '1').trim()) })).filter((x) => x.nombre)
