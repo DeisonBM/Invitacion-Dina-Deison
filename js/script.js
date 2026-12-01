@@ -14,7 +14,7 @@
   let musicActive = false
 
   // ---------- Conexión con Google Sheets (Apps Script) ----------
-  const API_URL = 'https://script.google.com/macros/s/AKfycbxREzXRg5HZQXWG-29YVXTlVQMRwvTuwtMg-_OK0BY1_olM5qmoB3nGnT8ToZ6EaNY/exec'
+  const API_URL = 'https://script.google.com/macros/s/AKfycbxzDRzV_tmn7DymKWorsMWKoXRcBRfoGyRgk3h-6Hvan4QXK94gAEXNvCxmwwpqDdOY/exec'
   const guestCode = new URLSearchParams(window.location.search).get('i')
 
   // Fotos de la galería que se usan mientras no subas ninguna desde el panel
@@ -104,6 +104,17 @@
     $('#rsvp-name-label').textContent = guest.nombre
     $('#rsvp-seats-label').textContent = guest.cupos
     $('#rsvp-modal-seats').textContent = guest.cupos
+    const seatsNote = guest.cupos <= 1
+      ? 'Tu invitación es personal: incluye 1 lugar, reservado para ti.'
+      : guest.cupos === 2
+        ? 'Tu invitación incluye 2 lugares: uno para ti y otro para la persona que te acompañe.'
+        : `Tu invitación incluye ${guest.cupos} lugares: uno para ti y los demás para tus acompañantes.`
+    ;['#rsvp-seats-note', '#rsvp-modal-note'].forEach((sel) => {
+      const el = $(sel)
+      if (!el) return
+      el.textContent = seatsNote
+      el.hidden = !seatsNote
+    })
     guestBox.hidden = false
 
     const closeModal = () => {
