@@ -1170,7 +1170,7 @@ h2 i {
 }
 
 .palette-dots i:nth-child(6) {
-    background: #352436
+    background: #024e19
 }
 
 .palette-dots i:nth-child(7) {
@@ -2873,4 +2873,38 @@ h2 i {
     color: var(--ink, #2b332e);
     font-size: 13px;
     line-height: 1.6
+}
+
+/* Álbum: botones de cámara + galería */
+.album-pick {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 28px;
+    margin: 21px auto 6px;
+}
+
+.album-pick .pick {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.album-pick .camera-btn {
+    margin: 0;
+}
+
+.album-pick .pick-label {
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 3px rgba(18, 28, 24, .65);
+}
+
+@media (max-width: 380px) {
+    .album-pick { gap: 18px; }
+    .album-pick .camera-btn { width: 76px; height: 76px; }
 }
