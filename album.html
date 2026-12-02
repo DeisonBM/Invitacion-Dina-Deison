@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#f4f0e7" />
   <link rel="icon" type="image/png" sizes="32x32" href="./imagenes/icono.png">
   <title>Álbum · Dina &amp; Deison</title>
@@ -20,76 +20,529 @@
   <meta name="twitter:image" content="https://invitacion-boda-dina-y-deison.online/imagenes/prevista.jpg" />
   <link rel="stylesheet" href="./css/styles.css" />
   <style>
-    html { scroll-snap-type: none; }
-    body { background: var(--paper); color: var(--ink); }
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 48px 16px 90px; text-align: center; }
-    .kicker { font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
-    h1 { margin: 10px 0 6px; font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 8vw, 68px); line-height: 1.1; }
-    .tag { font-family: var(--accent); font-size: 22px; color: var(--sage-deep); margin: 0; }
-    .count { margin: 10px 0 0; font-size: 13px; color: var(--muted); min-height: 20px; }
-    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 22px 0 0; }
-    .actions button, .actions a, .lb-bar button {
-      font: inherit; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-      padding: 11px 18px; border: 1px solid var(--sage-deep); border-radius: 999px;
-      background: transparent; color: var(--ink); cursor: pointer; text-decoration: none;
+    html {
+      scroll-snap-type: none;
     }
-    .actions button:hover, .actions a:hover { border-color: var(--ink); }
-    .actions button:disabled { opacity: .5; cursor: wait; }
-    .grid { columns: 3 220px; column-gap: 10px; margin-top: 30px; }
-    .grid button { display: block; width: 100%; margin: 0 0 10px; padding: 0; border: 0; border-radius: 6px;
-      background: #dcd7c9; cursor: zoom-in; overflow: hidden; break-inside: avoid; min-height: 120px; }
-    .grid img { display: block; width: 100%; height: auto; opacity: 0; transition: opacity .6s ease; }
-    .grid img.on { opacity: 1; }
-    .empty { margin: 40px auto; max-width: 420px; font-size: 15px; line-height: 1.8; color: var(--muted); }
-    #lb { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center;
-      justify-content: center; gap: 14px; padding: 16px; background: rgba(20, 26, 23, .95); }
-    #lb[hidden] { display: none; }
-    #lb img { max-width: 100%; max-height: 74vh; object-fit: contain; border-radius: 4px; }
-    .lb-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-    .lb-bar button { color: #fff; border-color: rgba(255, 255, 255, .6); font-size: 11px; padding: 9px 14px; }
-    #toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 60; max-width: 90vw;
-      padding: 11px 18px; border-radius: 8px; background: #303733; color: #fff; font-size: 13px; text-align: center; }
-    #toast[hidden] { display: none; }
+
+    body {
+      margin: 0;
+      background: var(--paper, #f4f0e7);
+      color: var(--ink, #303733);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* ----- Portada ----- */
+    .hero {
+      text-align: center;
+      padding: calc(46px + env(safe-area-inset-top)) 18px 34px;
+      background:
+        radial-gradient(ellipse at 20% 0%, rgba(120, 136, 134, .22), transparent 55%),
+        radial-gradient(ellipse at 85% 10%, rgba(201, 138, 122, .18), transparent 50%);
+    }
+
+    .kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      color: var(--muted, #6b7772);
+      margin: 0;
+    }
+
+    .hero h1 {
+      margin: 12px 0 6px;
+      font-family: var(--serif, Georgia, serif);
+      font-weight: 400;
+      font-size: clamp(38px, 9vw, 72px);
+      line-height: 1.08;
+    }
+
+    .tag {
+      font-family: var(--accent, Georgia, serif);
+      font-size: clamp(20px, 4vw, 26px);
+      color: var(--sage-deep, #4d5b58);
+      margin: 0;
+    }
+
+    .orn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 16px auto 0;
+      color: var(--sage-deep, #4d5b58);
+      opacity: .7;
+    }
+
+    .orn::before,
+    .orn::after {
+      content: '';
+      width: 56px;
+      height: 1px;
+      background: currentColor;
+      opacity: .5;
+    }
+
+    .count {
+      display: inline-block;
+      margin: 18px 0 0;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .7);
+      border: 1px solid rgba(77, 91, 88, .2);
+      font-size: 13px;
+      color: var(--muted, #6b7772);
+      min-height: 31px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 22px 0 0;
+    }
+
+    .btn,
+    .lb-bar button,
+    .lb-top button {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      min-height: 42px;
+      border: 1px solid var(--sage-deep, #4d5b58);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink, #303733);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .2s, color .2s, border-color .2s, transform .1s;
+    }
+
+    .btn:hover {
+      background: var(--sage-deep, #4d5b58);
+      color: #fff;
+    }
+
+    .btn:active,
+    .lb-bar button:active {
+      transform: scale(.97);
+    }
+
+    .btn:disabled {
+      opacity: .5;
+      cursor: wait;
+    }
+
+    .btn.solid {
+      background: var(--sage-deep, #4d5b58);
+      color: #fff;
+    }
+
+    .btn.solid:hover {
+      opacity: .9;
+    }
+
+    svg.i {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: 0 0 auto;
+    }
+
+    /* ----- Cuadrícula ----- */
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 8px 10px 90px;
+    }
+
+    .grid {
+      column-count: 2;
+      column-gap: 8px;
+    }
+
+    @media (min-width: 700px) {
+      .grid {
+        column-count: 3;
+        column-gap: 12px;
+      }
+    }
+
+    @media (min-width: 1000px) {
+      .grid {
+        column-count: 4;
+      }
+    }
+
+    .tile {
+      position: relative;
+      margin: 0 0 8px;
+      break-inside: avoid;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(110deg, #e3dece 30%, #f1ede1 50%, #e3dece 70%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s linear infinite;
+      min-height: 150px;
+      box-shadow: 0 2px 10px rgba(60, 55, 35, .1);
+    }
+
+    @media (min-width: 700px) {
+      .tile {
+        margin-bottom: 12px;
+      }
+    }
+
+    .tile.ready {
+      animation: none;
+      min-height: 0;
+      background: #e3dece;
+    }
+
+    @keyframes shimmer {
+      to {
+        background-position: -200% 0;
+      }
+    }
+
+    .tile .open {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: zoom-in;
+    }
+
+    .tile img {
+      display: block;
+      width: 100%;
+      height: auto;
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity .6s ease, transform .8s ease;
+    }
+
+    .tile img.on {
+      opacity: 1;
+      transform: none;
+    }
+
+    .tile:hover img.on {
+      transform: scale(1.04);
+    }
+
+    .mini {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      display: flex;
+      gap: 6px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity .25s, transform .25s;
+    }
+
+    .tile:hover .mini,
+    .tile:focus-within .mini {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (hover: none) {
+      .mini {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .mini button {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, .92);
+      color: #303733;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
+    }
+
+    .mini button:hover {
+      background: #fff;
+      transform: scale(1.08);
+    }
+
+    .empty {
+      margin: 50px auto;
+      max-width: 440px;
+      text-align: center;
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--muted, #6b7772);
+    }
+
+    .empty .big {
+      display: block;
+      font-size: 44px;
+      margin-bottom: 6px;
+    }
+
+    /* ----- Visor ----- */
+    #lb {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      background: rgba(18, 23, 20, .96);
+      color: #fff;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .lb-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+    }
+
+    .lb-top span {
+      font-size: 13px;
+      letter-spacing: .1em;
+      opacity: .8;
+    }
+
+    .lb-top button,
+    .lb-bar button {
+      color: #fff;
+      border-color: rgba(255, 255, 255, .45);
+    }
+
+    .lb-top button {
+      width: 42px;
+      padding: 0;
+    }
+
+    .lb-stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 8px;
+      touch-action: pan-y;
+    }
+
+    #lb-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+      transition: opacity .25s;
+    }
+
+    #lb-img.loading {
+      opacity: .25;
+    }
+
+    .nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .35);
+      background: rgba(0, 0, 0, .35);
+      color: #fff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .nav.prev {
+      left: 10px;
+    }
+
+    .nav.next {
+      right: 10px;
+    }
+
+    .nav:hover {
+      background: rgba(255, 255, 255, .2);
+    }
+
+    .lb-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      padding: 12px 12px 8px;
+    }
+
+    .lb-bar button {
+      font-size: 11px;
+      padding: 9px 14px;
+      min-height: 40px;
+    }
+
+    .lb-bar button:hover {
+      background: rgba(255, 255, 255, .15);
+    }
+
+    .lb-bar button.main {
+      background: #fff;
+      color: #1d2421;
+      border-color: #fff;
+    }
+
+    .lb-hint {
+      text-align: center;
+      font-size: 12px;
+      opacity: .6;
+      padding: 0 16px 12px;
+    }
+
+    @media (max-width: 600px) {
+      .nav {
+        width: 40px;
+        height: 40px;
+      }
+
+      .lb-bar button span {
+        display: none;
+      }
+
+      .lb-bar button {
+        width: 46px;
+        padding: 0;
+      }
+
+      .lb-bar button.main {
+        width: auto;
+        padding: 0 16px;
+      }
+
+      .lb-bar button.main span {
+        display: inline;
+      }
+    }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 60;
+      max-width: 90vw;
+      padding: 11px 18px;
+      border-radius: 10px;
+      background: #303733;
+      color: #fff;
+      font-size: 13px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .3);
+    }
   </style>
 </head>
 
 <body>
-  <main class="wrap">
+  <header class="hero">
     <p class="kicker">Todos los recuerdos</p>
     <h1>Álbum de Dina &amp; Deison</h1>
     <p class="tag">#DinaYDeison2027</p>
-    <p class="count" id="count">Cargando fotos…</p>
+    <div class="orn" aria-hidden="true">♥</div>
+    <span class="count" id="count">Cargando fotos…</span>
     <div class="actions">
-      <button type="button" id="refresh">Actualizar</button>
-      <button type="button" id="share-fb">Compartir en Facebook</button>
-      <button type="button" id="share-ig">Compartir en Instagram</button>
-      <button type="button" id="share-copy">Copiar enlace</button>
-      <a href="./">Volver a la invitación</a>
+      <button type="button" class="btn" id="refresh"><svg class="i" data-i="refresh"></svg>Actualizar</button>
+      <button type="button" class="btn solid" id="share-album"><svg class="i" data-i="share"></svg>Compartir
+        álbum</button>
+      <button type="button" class="btn" id="share-copy"><svg class="i" data-i="link"></svg>Copiar enlace</button>
+      <a class="btn" href="./">Volver a la invitación</a>
     </div>
+  </header>
+
+  <main class="wrap">
     <div class="grid" id="grid"></div>
-    <p class="empty" id="empty" hidden></p>
+    <div class="empty" id="empty" hidden></div>
   </main>
 
   <div id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto del álbum">
-    <img id="lb-img" alt="" />
-    <div class="lb-bar">
-      <button type="button" id="lb-prev" aria-label="Anterior">‹</button>
-      <button type="button" id="lb-fb">Facebook</button>
-      <button type="button" id="lb-ig">Instagram</button>
-      <button type="button" id="lb-dl">Guardar</button>
-      <button type="button" id="lb-next" aria-label="Siguiente">›</button>
-      <button type="button" id="lb-close">Cerrar</button>
+    <div class="lb-top">
+      <span id="lb-count"></span>
+      <button type="button" id="lb-close" aria-label="Cerrar"><svg class="i" data-i="close"></svg></button>
     </div>
+    <div class="lb-stage" id="lb-stage">
+      <button type="button" class="nav prev" id="lb-prev" aria-label="Anterior"><svg class="i"
+          data-i="left"></svg></button>
+      <img id="lb-img" alt="" />
+      <button type="button" class="nav next" id="lb-next" aria-label="Siguiente"><svg class="i"
+          data-i="right"></svg></button>
+    </div>
+    <div class="lb-bar">
+      <button type="button" class="main" id="lb-ig" title="Instagram y más apps"><svg class="i"
+          data-i="instagram"></svg><span>Instagram</span></button>
+      <button type="button" id="lb-wa" title="WhatsApp"><svg class="i"
+          data-i="whatsapp"></svg><span>WhatsApp</span></button>
+      <button type="button" id="lb-fb" title="Facebook"><svg class="i"
+          data-i="facebook"></svg><span>Facebook</span></button>
+      <button type="button" id="lb-link" title="Copiar enlace de esta foto"><svg class="i"
+          data-i="link"></svg><span>Enlace</span></button>
+      <button type="button" id="lb-dl" title="Guardar foto"><svg class="i"
+          data-i="download"></svg><span>Guardar</span></button>
+    </div>
+    <p class="lb-hint">En el celular, “Instagram” abre el menú para compartir esta foto en Instagram, historias,
+      WhatsApp, Facebook y más.</p>
   </div>
   <div id="toast" role="status" aria-live="polite" hidden></div>
 
   <script>
     // MISMA URL de Apps Script que usan index.html (script.js) y admin.html
-    const API_URL = 'https://script.google.com/macros/s/AKfycbxREzXRg5HZQXWG-29YVXTlVQMRwvTuwtMg-_OK0BY1_olM5qmoB3nGnT8ToZ6EaNY/exec'
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxzDRzV_tmn7DymKWorsMWKoXRcBRfoGyRgk3h-6Hvan4QXK94gAEXNvCxmwwpqDdOY/exec'
     const $ = (s) => document.querySelector(s)
     const pageUrl = location.origin + location.pathname
+    const TAG = '#DinaYDeison2027'
     let fotos = []
     let cur = 0
+
+    // ----- Iconos -----
+    const ICONS = {
+      share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/>',
+      download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+      link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+      whatsapp: '<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>',
+      facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+      instagram: '<rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4z"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/>',
+      close: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+      left: '<polyline points="15 18 9 12 15 6"/>',
+      right: '<polyline points="9 18 15 12 9 6"/>',
+      refresh: '<polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.5 15"/>',
+    }
+    const icon = (n) => `<svg class="i" viewBox="0 0 24 24">${ICONS[n]}</svg>`
+    document.querySelectorAll('svg[data-i]').forEach((s) => { s.setAttribute('viewBox', '0 0 24 24'); s.innerHTML = ICONS[s.dataset.i] })
 
     const toast = (t) => {
       const m = $('#toast')
@@ -99,28 +552,22 @@
       toast.t = setTimeout(() => { m.hidden = true }, 3800)
     }
 
-    const copyLink = async () => {
-      try { await navigator.clipboard.writeText(pageUrl); toast('Enlace copiado. Pégalo donde quieras compartirlo.') }
-      catch { toast(pageUrl) }
+    const copyText = async (txt, ok) => {
+      try { await navigator.clipboard.writeText(txt); toast(ok) } catch { toast(txt) }
     }
 
-    // Facebook comparte el enlace del álbum (Facebook no permite publicar fotos directo desde una web)
-    const shareFacebook = () => window.open(
-      'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(pageUrl), '_blank', 'noopener,width=640,height=560')
+    // Enlace propio de cada foto: abre el álbum directamente en esa foto
+    const photoLink = (p) => pageUrl + '?foto=' + encodeURIComponent(p.id)
 
-    // Instagram no tiene botón web: en el celular se abre el menú de compartir nativo
-    const shareNativeLink = async () => {
+    // ----- Compartir el álbum -----
+    const shareAlbum = async () => {
       if (navigator.share) {
-        try {
-          await navigator.share({ title: 'Álbum de Dina & Deison', text: 'Mira las fotos del gran día #DinaYDeison2027', url: pageUrl })
-          return
-        } catch (e) { if (e.name === 'AbortError') return }
+        try { await navigator.share({ title: 'Álbum de Dina & Deison', text: 'Mira las fotos del gran día ' + TAG, url: pageUrl }); return } catch (e) { if (e.name === 'AbortError') return }
       }
-      await copyLink()
-      toast('Enlace copiado. Pégalo en Instagram (historia, mensaje o biografía).')
+      copyText(pageUrl, 'Enlace del álbum copiado')
     }
 
-    // Dirección alternativa si la principal (lh3.googleusercontent.com) falla
+    // ----- Compartir una foto -----
     const driveThumb = (p, w) => 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(p.id) + '&sz=w' + w
 
     const getFile = async (p) => {
@@ -130,33 +577,57 @@
       return new File([blob], 'dina-deison-' + p.id.slice(0, 6) + '.jpg', { type: blob.type || 'image/jpeg' })
     }
 
-    const sharePhoto = async () => {
-      const p = fotos[cur]
+    // Menú nativo del celular con la foto real (Instagram, historias, WhatsApp, Facebook…). Devuelve true si se pudo.
+    const shareNative = async (p) => {
       try {
         const file = await getFile(p)
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], text: '#DinaYDeison2027' })
-          return
+          await navigator.share({ files: [file], title: 'Dina & Deison', text: TAG })
+          return true
         }
-      } catch (e) { if (e.name === 'AbortError') return }
-      savePhoto()
-      toast('Guarda la foto y súbela a Instagram desde tu galería.')
+      } catch (e) { if (e.name === 'AbortError') return true }
+      return false
     }
 
-    const savePhoto = () => {
-      const a = document.createElement('a')
-      a.href = fotos[cur].url
-      a.target = '_blank'
-      a.rel = 'noopener'
-      a.download = ''
-      a.click()
+    const shareInstagram = async (p) => {
+      if (await shareNative(p)) return
+      await savePhoto(p, true)
+      toast('Foto guardada. Ábrela desde tu galería y súbela a Instagram.')
     }
+
+    const shareWhatsApp = (p) => window.open(
+      'https://wa.me/?text=' + encodeURIComponent('Mira esta foto de Dina & Deison ' + TAG + '\n' + photoLink(p)), '_blank', 'noopener')
+
+    const shareFacebook = (p) => window.open(
+      'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(photoLink(p)), '_blank', 'noopener,width=640,height=560')
+
+    const savePhoto = async (p, quiet) => {
+      try {
+        const f = await getFile(p)
+        const u = URL.createObjectURL(f)
+        const a = document.createElement('a')
+        a.href = u
+        a.download = f.name
+        document.body.append(a)
+        a.click()
+        a.remove()
+        setTimeout(() => URL.revokeObjectURL(u), 4000)
+        if (!quiet) toast('Foto guardada')
+      } catch {
+        window.open(p.url, '_blank', 'noopener')
+      }
+    }
+
+    // ----- Visor -----
+    const preload = (i) => { const p = fotos[(i + fotos.length) % fotos.length]; if (p) new Image().src = p.url }
 
     const show = (i) => {
       cur = (i + fotos.length) % fotos.length
       const p = fotos[cur]
       const lb = $('#lb-img')
       let tries = 0
+      lb.classList.add('loading')
+      lb.onload = () => lb.classList.remove('loading')
       lb.onerror = () => {
         tries += 1
         if (tries === 1) lb.src = driveThumb(p, 1600)
@@ -164,23 +635,32 @@
       }
       lb.src = p.url
       lb.alt = 'Foto ' + (cur + 1) + ' de ' + fotos.length
+      $('#lb-count').textContent = (cur + 1) + ' / ' + fotos.length
+      preload(cur + 1)
+      preload(cur - 1)
     }
     const openLb = (i) => { show(i); $('#lb').hidden = false; document.body.style.overflow = 'hidden' }
     const closeLb = () => { $('#lb').hidden = true; document.body.style.overflow = '' }
 
+    // ----- Cuadrícula -----
     const render = () => {
       const grid = $('#grid')
       grid.innerHTML = ''
       fotos.forEach((p, i) => {
-        const b = document.createElement('button')
-        b.type = 'button'
-        b.setAttribute('aria-label', 'Abrir foto ' + (i + 1))
+        const tile = document.createElement('figure')
+        tile.className = 'tile'
+
+        const open = document.createElement('button')
+        open.type = 'button'
+        open.className = 'open'
+        open.setAttribute('aria-label', 'Abrir foto ' + (i + 1))
+
         const im = new Image()
         im.alt = 'Foto del álbum ' + (i + 1)
         im.loading = 'lazy'
         im.decoding = 'async'
         let tries = 0
-        im.onload = () => im.classList.add('on')
+        im.onload = () => { im.classList.add('on'); tile.classList.add('ready') }
         im.onerror = () => {
           tries += 1
           // 1) miniatura de Drive, 2) la foto grande, 3) reintento tras 4 s (Drive tarda un poco en publicar)
@@ -189,9 +669,23 @@
           else if (tries === 3) setTimeout(() => { im.src = p.thumb + (p.thumb.includes('?') ? '&' : '?') + 'r=' + Date.now() }, 4000)
         }
         im.src = p.thumb
-        b.append(im)
-        b.addEventListener('click', () => openLb(i))
-        grid.append(b)
+        open.append(im)
+        open.addEventListener('click', () => openLb(i))
+
+        const mini = document.createElement('div')
+        mini.className = 'mini'
+        mini.innerHTML =
+          `<button type="button" data-a="share" aria-label="Compartir esta foto" title="Compartir">${icon('share')}</button>` +
+          `<button type="button" data-a="dl" aria-label="Guardar esta foto" title="Guardar">${icon('download')}</button>`
+        mini.addEventListener('click', async (e) => {
+          const b = e.target.closest('button'); if (!b) return
+          e.stopPropagation()
+          if (b.dataset.a === 'dl') return savePhoto(p)
+          if (!(await shareNative(p))) { openLb(i); toast('Elige dónde compartir esta foto') }
+        })
+
+        tile.append(open, mini)
+        grid.append(tile)
       })
       $('#count').textContent = fotos.length + (fotos.length === 1 ? ' foto' : ' fotos')
     }
@@ -216,37 +710,56 @@
         fotos = data.fotos
         if (!fotos.length) {
           $('#grid').innerHTML = ''
-          $('#count').textContent = ''
+          $('#count').textContent = '0 fotos'
           empty.hidden = false
-          empty.textContent = 'Todavía no hay fotos. Después del gran día, aquí aparecerán todas las que suban los invitados con la cámara de la invitación.'
+          empty.innerHTML = '<span class="big">📷</span>Todavía no hay fotos. Después del gran día, aquí aparecerán todas las que suban los invitados con la cámara de la invitación.'
         } else {
           render()
+          // Si llegaron por el enlace de una foto (?foto=ID), se abre directo
+          const want = new URLSearchParams(location.search).get('foto')
+          const idx = want ? fotos.findIndex((f) => f.id === want) : -1
+          if (idx >= 0) openLb(idx)
+          else if (want) toast('Esa foto ya no está en el álbum')
         }
       } catch (err) {
         console.error(err)
         $('#count').textContent = ''
         empty.hidden = false
-        empty.textContent = 'No pudimos cargar el álbum. Revisa tu conexión y toca "Actualizar".'
+        empty.innerHTML = '<span class="big">📡</span>No pudimos cargar el álbum. Revisa tu conexión y toca "Actualizar".'
       }
       btn.disabled = false
     }
 
     $('#refresh').addEventListener('click', loadAlbum)
-    $('#share-fb').addEventListener('click', shareFacebook)
-    $('#share-ig').addEventListener('click', shareNativeLink)
-    $('#share-copy').addEventListener('click', copyLink)
-    $('#lb-fb').addEventListener('click', shareFacebook)
-    $('#lb-ig').addEventListener('click', sharePhoto)
-    $('#lb-dl').addEventListener('click', savePhoto)
+    $('#share-album').addEventListener('click', shareAlbum)
+    $('#share-copy').addEventListener('click', () => copyText(pageUrl, 'Enlace copiado. Pégalo donde quieras compartirlo.'))
+    $('#lb-ig').addEventListener('click', () => shareInstagram(fotos[cur]))
+    $('#lb-wa').addEventListener('click', () => shareWhatsApp(fotos[cur]))
+    $('#lb-fb').addEventListener('click', () => shareFacebook(fotos[cur]))
+    $('#lb-link').addEventListener('click', () => copyText(photoLink(fotos[cur]), 'Enlace de esta foto copiado'))
+    $('#lb-dl').addEventListener('click', () => savePhoto(fotos[cur]))
     $('#lb-prev').addEventListener('click', () => show(cur - 1))
     $('#lb-next').addEventListener('click', () => show(cur + 1))
     $('#lb-close').addEventListener('click', closeLb)
+
     document.addEventListener('keydown', (e) => {
       if ($('#lb').hidden) return
       if (e.key === 'Escape') closeLb()
       if (e.key === 'ArrowLeft') show(cur - 1)
       if (e.key === 'ArrowRight') show(cur + 1)
     })
+
+    // Deslizar con el dedo para cambiar de foto
+    let sx = 0, sy = 0
+    const stage = $('#lb-stage')
+    stage.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY }, { passive: true })
+    stage.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - sx
+      const dy = e.changedTouches[0].clientY - sy
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(cur + (dx < 0 ? 1 : -1))
+    }, { passive: true })
+    // Tocar el fondo oscuro cierra el visor
+    stage.addEventListener('click', (e) => { if (e.target === stage) closeLb() })
 
     loadAlbum()
   </script>
