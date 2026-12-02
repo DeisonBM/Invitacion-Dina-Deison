@@ -676,12 +676,14 @@
     (p) => `Un deseo de ${p.nombre} para Dina y Deison: ${p.mensaje}`,
   )
 
-  // ---------- Álbum compartido: botón de cámara ----------
+  // ---------- Álbum compartido: cámara y galería ----------
   const setupCamera = () => {
-    const button = document.getElementById('camera-btn')
-    const input = document.getElementById('camera-input')
+    const camBtn = document.getElementById('camera-btn')
+    const galBtn = document.getElementById('gallery-btn')
+    const camInput = document.getElementById('camera-input')
+    const galInput = document.getElementById('gallery-input')
     const status = document.getElementById('camera-status')
-    if (!button || !input || !status) return
+    if (!camBtn || !camInput || !status) return
 
     const resize = (file, max = 1600) => new Promise((resolve, reject) => {
       const img = new Image()
@@ -699,23 +701,49 @@
       img.src = url
     })
 
-    button.addEventListener('click', () => input.click())
-    input.addEventListener('change', async () => {
-      const file = input.files && input.files[0]
-      input.value = ''
-      if (!file) return
-      button.disabled = true
-      status.textContent = 'Subiendo tu foto…'
-      try {
-        const data = await resize(file)
-        const res = await post({ action: 'foto', data })
-        if (!res || res.ok !== true) throw new Error((res && res.error) || 'respuesta inesperada')
-        status.textContent = '¡Listo! Tu foto ya está en el álbum. Toma otra cuando quieras. 📸'
-      } catch (err) {
-        console.error('No se pudo subir la foto:', err)
-        status.textContent = 'No pudimos subir la foto. Revisa tu conexión e inténtalo de nuevo.'
+    // Un reintento automático si falla el primer envío
+    const send = async (data) => {
+      let res
+      try { res = await post({ action: 'foto', data }) } catch { res = await post({ action: 'foto', data }) }
+      if (!res || res.ok !== true) throw new Error((res && res.error) || 'respuesta inesperada')
+    }
+
+    const setBusy = (busy) => {
+      camBtn.disabled = busy
+      if (galBtn) galBtn.disabled = busy
+    }
+
+    const upload = async (files) => {
+      if (!files.length) return
+      setBusy(true)
+      let ok = 0
+      let fail = 0
+      for (let i = 0; i < files.length; i++) {
+        status.textContent = files.length > 1 ? `Subiendo foto ${i + 1} de ${files.length}…` : 'Subiendo tu foto…'
+        try {
+          await send(await resize(files[i]))
+          ok++
+        } catch (err) {
+          console.error('No se pudo subir la foto:', err)
+          fail++
+        }
       }
-      button.disabled = false
+      if (fail && !ok) status.textContent = 'No pudimos subir la foto. Revisa tu conexión e inténtalo de nuevo.'
+      else if (fail) status.textContent = `Se subieron ${ok} foto(s) y ${fail} no se pudieron subir. Inténtalo de nuevo con esas.`
+      else if (ok > 1) status.textContent = `¡Listo! Tus ${ok} fotos ya están en el álbum. 📸`
+      else status.textContent = '¡Listo! Tu foto ya está en el álbum. Sube otra cuando quieras. 📸'
+      setBusy(false)
+    }
+
+    camBtn.addEventListener('click', () => camInput.click())
+    if (galBtn && galInput) galBtn.addEventListener('click', () => galInput.click())
+    ;[camInput, galInput].forEach((input) => {
+      if (!input) return
+      input.addEventListener('change', () => {
+        const files = Array.from(input.files || [])
+        input.value = ''
+        upload(files)
+      })
     })
   }
   setupCamera()
