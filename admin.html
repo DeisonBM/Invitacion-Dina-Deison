@@ -3,13 +3,18 @@
 
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#f4f0e7" />
     <link rel="icon" type="image/png" sizes="32x32" href="./imagenes/icono.png">
     <title>Admin · Dina & Deison</title>
     <style>
         * {
             box-sizing: border-box
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%
         }
 
         body {
@@ -22,7 +27,9 @@
         .wrap {
             max-width: 1000px;
             margin: 0 auto;
-            padding: 20px 16px 60px
+            padding: 20px 16px 70px;
+            padding-left: max(16px, env(safe-area-inset-left));
+            padding-right: max(16px, env(safe-area-inset-right))
         }
 
         h1 {
@@ -32,7 +39,7 @@
 
         h2 {
             font: 400 22px Georgia, serif;
-            margin: 30px 0 4px
+            margin: 26px 0 4px
         }
 
         .card {
@@ -51,12 +58,14 @@
         }
 
         input,
-        textarea {
+        textarea,
+        select {
             width: 100%;
             border: 1px solid #c9cfc8;
             border-radius: 6px;
-            padding: 9px;
-            background: #fff
+            padding: 10px;
+            background: #fff;
+            color: #303733
         }
 
         input[type=checkbox] {
@@ -74,9 +83,10 @@
             color: #fff;
             border: 0;
             border-radius: 6px;
-            padding: 9px 14px;
+            padding: 10px 14px;
             cursor: pointer;
-            display: inline-block
+            display: inline-block;
+            min-height: 40px
         }
 
         button.ghost,
@@ -98,13 +108,27 @@
         .tabs {
             display: flex;
             gap: 8px;
-            margin: 18px 0
+            margin: 14px 0;
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: #f4f0e7;
+            padding: 8px 0;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none
+        }
+
+        .tabs::-webkit-scrollbar {
+            display: none
         }
 
         .tabs button {
             background: transparent;
             color: #4d5b58;
-            border: 1px solid #b5beb8
+            border: 1px solid #b5beb8;
+            white-space: nowrap;
+            flex: 0 0 auto
         }
 
         .tabs button.on {
@@ -118,7 +142,14 @@
             justify-content: space-between;
             align-items: center;
             gap: 10px;
-            margin-bottom: 10px
+            margin-bottom: 10px;
+            flex-wrap: wrap
+        }
+
+        .topbar .row a {
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center
         }
 
         .stats {
@@ -138,6 +169,13 @@
         .stat b {
             display: block;
             font: 400 28px Georgia, serif
+        }
+
+        .filters {
+            display: grid;
+            grid-template-columns: 1fr 180px;
+            gap: 10px;
+            margin-bottom: 12px
         }
 
         .tablewrap {
@@ -193,9 +231,11 @@
             flex-wrap: wrap
         }
 
-        .acts button {
-            padding: 5px 9px;
-            font-size: 12px
+        .acts button,
+        .acts a {
+            padding: 7px 10px;
+            font-size: 12px;
+            min-height: 34px
         }
 
         .grid {
@@ -251,35 +291,320 @@
         }
 
         .gal-item .row button {
-            padding: 5px 11px
+            padding: 7px 12px
         }
 
         .gal-item.orig img {
             opacity: .7
         }
 
+        /* ----- Deseos (tarjetas decoradas) ----- */
+        .wishes-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 12px 0 14px
+        }
+
+        .wishes-bar .pill {
+            background: #fffefa;
+            border: 1px solid #ddd8cb;
+            border-radius: 99px;
+            padding: 6px 14px;
+            font-size: 13px;
+            color: #6b7772
+        }
+
+        .wishes {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px
+        }
+
+        .wish {
+            --c: #788886;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, #fffefa 0%, #f8f1e2 100%);
+            border: 1px solid #e6dfcb;
+            border-top: 4px solid var(--c);
+            border-radius: 16px;
+            padding: 18px 18px 14px;
+            box-shadow: 0 4px 14px rgba(90, 78, 45, .08)
+        }
+
+        .wish::before {
+            content: '\201C';
+            position: absolute;
+            right: 14px;
+            top: -6px;
+            font: 400 96px/1 Georgia, serif;
+            color: var(--c);
+            opacity: .16;
+            pointer-events: none
+        }
+
+        .wish::after {
+            content: '♥';
+            position: absolute;
+            left: -10px;
+            bottom: -22px;
+            font-size: 90px;
+            color: var(--c);
+            opacity: .07;
+            pointer-events: none
+        }
+
+        .wish-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--c);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font: 700 15px Arial, sans-serif;
+            flex: 0 0 auto;
+            box-shadow: 0 0 0 3px #fffefa, 0 0 0 4px var(--c)
+        }
+
+        .wish-name {
+            font-weight: 700;
+            line-height: 1.2;
+            overflow-wrap: anywhere
+        }
+
+        .wish-date {
+            font-size: 12px;
+            color: #8a938e
+        }
+
+        .wish-msg {
+            position: relative;
+            margin: 14px 0 0;
+            font: italic 400 17px/1.65 Georgia, serif;
+            color: #3b433f;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere
+        }
+
+        .wish-foot {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px
+        }
+
+        .wish-heart {
+            color: #c98a8a;
+            font-size: 18px
+        }
+
+        .wish-foot button {
+            padding: 5px 12px;
+            min-height: 32px;
+            font-size: 12px
+        }
+
+        /* ----- Comida ----- */
+        .fgrid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 10px
+        }
+
+        label.f {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #6b7772
+        }
+
+        label.f input,
+        label.f select {
+            margin-top: 4px;
+            font-weight: 400
+        }
+
+        .line {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid #e6e2d6
+        }
+
+        .line b {
+            white-space: nowrap
+        }
+
+        .line.total {
+            border-bottom: 0;
+            font-size: 18px;
+            padding-top: 12px
+        }
+
+        .line.total b {
+            font: 400 28px Georgia, serif;
+            color: #2f5d34
+        }
+
+        .warn {
+            background: #f1ead2;
+            color: #7a6420;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 10px
+        }
+
         #msg {
             position: fixed;
             left: 50%;
-            bottom: 18px;
+            bottom: calc(18px + env(safe-area-inset-bottom));
             transform: translateX(-50%);
             background: #303733;
             color: #fff;
             padding: 10px 16px;
             border-radius: 8px;
             display: none;
-            z-index: 9
+            z-index: 9;
+            max-width: 92vw;
+            text-align: center
         }
 
         [hidden] {
             display: none !important
+        }
+
+        /* ----- Celulares ----- */
+        @media (max-width: 640px) {
+            body {
+                font-size: 15px
+            }
+
+            input,
+            textarea,
+            select {
+                font-size: 16px
+            }
+
+            h1 {
+                font-size: 24px
+            }
+
+            .wrap {
+                padding-top: 14px
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .stat b {
+                font-size: 24px
+            }
+
+            .filters {
+                grid-template-columns: 1fr
+            }
+
+            .fgrid {
+                grid-template-columns: 1fr
+            }
+
+            .wishes {
+                grid-template-columns: 1fr
+            }
+
+            .grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 10px
+            }
+
+            .photo img {
+                height: 110px
+            }
+
+            .card {
+                padding: 12px
+            }
+
+            .tablewrap {
+                padding: 8px
+            }
+
+            .rt thead {
+                display: none
+            }
+
+            .rt,
+            .rt tbody {
+                display: block
+            }
+
+            .rt tr {
+                display: block;
+                border: 1px solid #e6e2d6;
+                border-radius: 8px;
+                padding: 8px 10px;
+                margin-bottom: 10px;
+                background: #fff
+            }
+
+            .rt td {
+                display: flex;
+                justify-content: space-between;
+                gap: 12px;
+                border: 0;
+                padding: 4px 0;
+                text-align: right
+            }
+
+            .rt td::before {
+                content: attr(data-label);
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: .06em;
+                text-transform: uppercase;
+                color: #6b7772;
+                text-align: left;
+                flex: 0 0 auto
+            }
+
+            .rt td.full {
+                display: block;
+                text-align: left;
+                padding-top: 8px
+            }
+
+            .rt td.full::before {
+                display: none
+            }
+
+            .acts button,
+            .acts a {
+                flex: 1 1 auto;
+                text-align: center
+            }
         }
     </style>
 </head>
 
 <body>
     <div class="wrap">
-        <div id="login" class="card" style="max-width:380px;margin:80px auto">
+        <div id="login" class="card" style="max-width:380px;margin:60px auto">
             <h1>Panel admin</h1>
             <p>Dina &amp; Deison</p>
             <form id="login-form">
@@ -296,11 +621,15 @@
         <div id="app" hidden>
             <div class="topbar">
                 <h1>Panel admin</h1>
-                <button class="ghost" id="logout" type="button">Cerrar sesión</button>
+                <div class="row">
+                    <a class="btn ghost" href="./album.html" target="_blank" rel="noreferrer">Ver álbum</a>
+                    <button class="ghost" id="logout" type="button">Cerrar sesión</button>
+                </div>
             </div>
             <div class="stats" id="stats"></div>
             <div class="tabs">
                 <button class="on" data-tab="inv">Invitados</button>
+                <button data-tab="comida">Comida</button>
                 <button data-tab="fotos">Fotos</button>
                 <button data-tab="deseos">Deseos <span id="n-deseos"></span></button>
                 <button data-tab="canciones">Canciones <span id="n-canciones"></span></button>
@@ -310,13 +639,21 @@
                 <div class="card">
                     <strong>Agregar invitados</strong>
                     <p style="margin:4px 0 8px" class="muted">Uno por línea: <code>Nombre, cupos</code> (ej.
-                        <code>Juan Pérez, 2</code>)
-                    </p>
+                        <code>Juan Pérez, 2</code>)</p>
                     <textarea id="bulk" placeholder="Juan Pérez, 2&#10;María Gómez, 4&#10;Carlos Ruiz, 1"></textarea>
                     <div class="row" style="margin-top:8px"><button id="add-btn">Crear invitados</button></div>
                 </div>
+                <div class="filters">
+                    <input id="q" type="search" placeholder="Buscar invitado…" autocomplete="off" />
+                    <select id="f-estado">
+                        <option value="">Todos los estados</option>
+                        <option value="Confirmado">Confirmados</option>
+                        <option value="Pendiente">Sin responder</option>
+                        <option value="No asistirá">No asistirán</option>
+                    </select>
+                </div>
                 <div class="card tablewrap">
-                    <table>
+                    <table class="rt">
                         <thead>
                             <tr>
                                 <th>Invitado</th>
@@ -330,6 +667,50 @@
                         <tbody id="rows"></tbody>
                     </table>
                 </div>
+            </section>
+
+            <section id="tab-comida" hidden>
+                <h2>Cuenta de comida</h2>
+                <p class="muted">Calcula el estimado de comida según los platos de adultos, niños y proveedores. Los
+                    datos quedan guardados en este navegador.</p>
+
+                <div class="card">
+                    <strong>1. Precio por plato</strong>
+                    <div class="fgrid">
+                        <label class="f">Plato de adulto ($)<input id="p-adulto" type="number" inputmode="decimal"
+                                min="0" step="any" placeholder="Ej: 45000"></label>
+                        <label class="f">Plato de niño ($)<input id="p-nino" type="number" inputmode="decimal" min="0"
+                                step="any" placeholder="Ej: 28000"></label>
+                        <label class="f">Plato de proveedor ($)<input id="p-prov" type="number" inputmode="decimal"
+                                min="0" step="any" placeholder="Ej: 20000"></label>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <strong>2. Cantidad de platos</strong>
+                    <label class="f" style="margin-top:10px">Contar personas según
+                        <select id="c-base">
+                            <option value="conf">Invitados confirmados</option>
+                            <option value="cupos">Todos los cupos asignados</option>
+                            <option value="manual">Escribir yo las cantidades</option>
+                        </select>
+                    </label>
+                    <div class="fgrid">
+                        <label class="f">Niños<input id="c-ninos" type="number" inputmode="numeric" min="0" step="1"
+                                placeholder="0"></label>
+                        <label class="f">Adultos <span id="ad-hint" style="font-weight:400"></span><input id="c-adultos"
+                                type="number" inputmode="numeric" min="0" step="1" placeholder="0"></label>
+                        <label class="f">Proveedores<input id="c-prov" type="number" inputmode="numeric" min="0"
+                                step="1" placeholder="0"></label>
+                    </div>
+                    <label class="f" style="margin-top:12px">Margen extra por imprevistos (%)
+                        <input id="c-margen" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej: 5">
+                    </label>
+                    <p class="muted" style="margin:10px 0 0;font-size:12px">Los niños se cuentan dentro de los
+                        invitados: adultos = total de personas − niños. Los proveedores se suman aparte.</p>
+                </div>
+
+                <div class="card" id="food-result"></div>
             </section>
 
             <section id="tab-fotos" hidden>
@@ -353,15 +734,22 @@
             <section id="tab-deseos" hidden>
                 <h2>Deseos de los invitados</h2>
                 <p class="muted">Los mensajes que dejan en "Déjanos un deseo". Los más recientes primero.</p>
-                <div id="wishes-list"></div>
+                <div id="wishes-warn"></div>
+                <div class="wishes-bar">
+                    <span class="pill" id="wishes-count">0 mensajes</span>
+                    <button class="ghost" id="copy-wishes" type="button">Copiar todos</button>
+                </div>
+                <div id="wishes-list" class="wishes"></div>
             </section>
 
             <section id="tab-canciones" hidden>
                 <h2>Canciones recomendadas</h2>
                 <p class="muted">Lista de canciones que sugieren los invitados para bailar.</p>
-                <div class="row" style="margin-bottom:10px"><button id="copy-songs" class="ghost" type="button">Copiar lista</button></div>
+                <div id="songs-warn"></div>
+                <div class="row" style="margin-bottom:10px"><button id="copy-songs" class="ghost" type="button">Copiar
+                        lista</button></div>
                 <div class="card tablewrap">
-                    <table>
+                    <table class="rt">
                         <thead>
                             <tr>
                                 <th>#</th>
@@ -380,7 +768,8 @@
     <div id="msg"></div>
 
     <script>
-        const API_URL = 'https://script.google.com/macros/s/AKfycbxREzXRg5HZQXWG-29YVXTlVQMRwvTuwtMg-_OK0BY1_olM5qmoB3nGnT8ToZ6EaNY/exec'
+        // MISMA URL que usa script.js (la invitación). Si no coinciden, el admin lee otra versión del Apps Script.
+        const API_URL = 'https://script.google.com/macros/s/AKfycbxzDRzV_tmn7DymKWorsMWKoXRcBRfoGyRgk3h-6Hvan4QXK94gAEXNvCxmwwpqDdOY/exec'
 
         // default = foto original de tu carpeta imagenes que se usa si no subes una nueva
         const SLOTS = [
@@ -404,7 +793,7 @@
         const $ = (s) => document.querySelector(s)
         const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
         let pass = ''
-        let data = { invitados: [], fotos: {}, galeria: [] }
+        let data = { invitados: [], fotos: {}, galeria: [], deseos: [], canciones: [] }
 
         // ---------- Sesión persistente (30 días, se renueva cada vez que entras) ----------
         const SESSION_KEY = 'dd_admin_session'
@@ -438,13 +827,104 @@
             return j
         }
 
-        const refresh = async () => { data = await api({ action: 'list' }); render() }
+        const refresh = async () => {
+            const d = await api({ action: 'list' })
+            data = { invitados: [], fotos: {}, galeria: [], ...d }
+            render()
+        }
 
         // URL pública de la invitación (dominio propio, NO uses 127.0.0.1: WhatsApp no puede leer esa dirección)
         const PUBLIC_URL = 'https://invitacion-boda-dina-y-deison.online/'
         // Si cambias la imagen de vista previa, sube este número para que WhatsApp la vuelva a leer
         const PREVIEW_VERSION = '2'
         const linkOf = (c) => PUBLIC_URL + '?i=' + encodeURIComponent(c) + '&v=' + PREVIEW_VERSION
+
+        // ---------- Cuenta de comida ----------
+        const FOOD_KEY = 'dd_admin_comida'
+        const FOOD_FIELDS = { 'p-adulto': 'pa', 'p-nino': 'pn', 'p-prov': 'pp', 'c-ninos': 'ninos', 'c-adultos': 'adultos', 'c-prov': 'prov', 'c-margen': 'margen' }
+        let food = { pa: '', pn: '', pp: '', ninos: '', adultos: '', prov: '', margen: '', base: 'conf' }
+        try { Object.assign(food, JSON.parse(localStorage.getItem(FOOD_KEY) || '{}')) } catch { }
+        const saveFood = () => { try { localStorage.setItem(FOOD_KEY, JSON.stringify(food)) } catch { } }
+        const num = (v) => Math.max(0, Number(String(v ?? '').replace(',', '.')) || 0)
+        const money = (n) => '$' + Math.round(n).toLocaleString('es-CO')
+
+        const peopleBase = (mode) => {
+            const inv = data.invitados || []
+            return mode === 'cupos'
+                ? inv.reduce((a, g) => a + g.cupos, 0)
+                : inv.filter((g) => g.estado === 'Confirmado').reduce((a, g) => a + g.asistentes, 0)
+        }
+
+        const foodTotals = (mode) => {
+            const ninos = num(food.ninos)
+            const adultos = mode === 'manual' ? num(food.adultos) : Math.max(0, peopleBase(mode) - ninos)
+            const prov = num(food.prov)
+            const sub = adultos * num(food.pa) + ninos * num(food.pn) + prov * num(food.pp)
+            const extra = sub * num(food.margen) / 100
+            return { adultos, ninos, prov, sub, extra, total: sub + extra, platos: adultos + ninos + prov }
+        }
+
+        const syncFoodInputs = () => {
+            Object.entries(FOOD_FIELDS).forEach(([id, k]) => { $('#' + id).value = food[k] })
+            $('#c-base').value = food.base
+        }
+
+        const renderFood = () => {
+            const manual = food.base === 'manual'
+            const t = foodTotals(food.base)
+            const ad = $('#c-adultos')
+            ad.readOnly = !manual
+            if (!manual) ad.value = t.adultos
+            $('#ad-hint').textContent = manual ? '' : '(automático)'
+
+            const line = (label, detail, val) =>
+                `<div class="line"><span>${label} <small class="muted">${detail}</small></span><b>${money(val)}</b></div>`
+
+            let html = '<strong>3. Estimado</strong>'
+            if (!manual && peopleBase(food.base) < num(food.ninos))
+                html += '<div class="warn" style="margin-top:10px">Los niños superan el total de personas; los adultos quedan en 0.</div>'
+            html += line('Adultos', `${t.adultos} × ${money(num(food.pa))}`, t.adultos * num(food.pa))
+            html += line('Niños', `${t.ninos} × ${money(num(food.pn))}`, t.ninos * num(food.pn))
+            html += line('Proveedores', `${t.prov} × ${money(num(food.pp))}`, t.prov * num(food.pp))
+            html += line('Subtotal', `${t.platos} platos`, t.sub)
+            if (t.extra > 0) html += line('Margen extra', `${num(food.margen)}%`, t.extra)
+            html += `<div class="line total"><span>Total estimado</span><b>${money(t.total)}</b></div>`
+            if (t.platos > 0) html += `<p class="muted" style="margin:6px 0 0">Promedio por plato: ${money(t.total / t.platos)}</p>`
+
+            if (!manual) {
+                const c = foodTotals('conf'), k = foodTotals('cupos')
+                html += `<div style="margin-top:14px;padding-top:10px;border-top:1px dashed #c9cfc8">
+                    <div class="line" style="border:0;padding:4px 0"><span class="muted">Con los confirmados actuales (${peopleBase('conf')} personas)</span><b>${money(c.total)}</b></div>
+                    <div class="line" style="border:0;padding:4px 0"><span class="muted">Si asisten todos los cupos (${peopleBase('cupos')} personas)</span><b>${money(k.total)}</b></div>
+                </div>`
+            }
+            $('#food-result').innerHTML = html
+        }
+
+        // ---------- Invitados ----------
+        const renderRows = () => {
+            const q = $('#q').value.trim().toLowerCase()
+            const fe = $('#f-estado').value
+            const list = data.invitados.filter((g) =>
+                (!q || String(g.nombre).toLowerCase().includes(q)) && (!fe || g.estado === fe))
+
+            $('#rows').innerHTML = list.map((g) => {
+                const cls = g.estado === 'Confirmado' ? 'Confirmado' : g.estado === 'Pendiente' ? 'Pendiente' : 'noasiste'
+                const wa = `https://wa.me/?text=${encodeURIComponent(`Hola ${g.nombre}, te invitamos a la boda de Dina y Deison 💍 Aquí está tu invitación personal:\n${linkOf(g.codigo)}`)}`
+                return `<tr>
+      <td data-label="Invitado"><strong>${esc(g.nombre)}</strong></td>
+      <td data-label="Cupos">${g.cupos}</td>
+      <td data-label="Estado"><span class="badge ${cls}">${esc(g.estado)}</span></td>
+      <td data-label="Asisten">${g.estado === 'Confirmado' ? g.asistentes : '—'}</td>
+      <td data-label="Alergias">${esc(g.alergias) || '—'}</td>
+      <td class="full"><div class="acts">
+        <button data-act="copy" data-code="${esc(g.codigo)}">Copiar link</button>
+        <a class="btn ghost" style="text-decoration:none" href="${wa}" target="_blank" rel="noreferrer">WhatsApp</a>
+        ${g.estado !== 'Pendiente' ? `<button class="ghost" data-act="reset" data-code="${esc(g.codigo)}">Reabrir</button>` : ''}
+        <button class="danger" data-act="del" data-code="${esc(g.codigo)}">Borrar</button>
+      </div></td></tr>`
+            }).join('') || `<tr><td colspan="6">${data.invitados.length ? 'Sin resultados.' : 'Aún no hay invitados.'}</td></tr>`
+        }
 
         const render = () => {
             const inv = data.invitados
@@ -457,25 +937,10 @@
                 ['No asisten', no], ['Sin responder', pend],
             ].map(([k, v]) => `<div class="stat"><b>${v}</b>${k}</div>`).join('')
 
-            $('#rows').innerHTML = inv.map((g) => {
-                const cls = g.estado === 'Confirmado' ? 'Confirmado' : g.estado === 'Pendiente' ? 'Pendiente' : 'noasiste'
-                const wa = `https://wa.me/?text=${encodeURIComponent(`Hola ${g.nombre}, te invitamos a la boda de Dina y Deison 💍 Aquí está tu invitación personal:\n${linkOf(g.codigo)}`)}`
-                return `<tr>
-      <td><strong>${esc(g.nombre)}</strong></td>
-      <td>${g.cupos}</td>
-      <td><span class="badge ${cls}">${esc(g.estado)}</span></td>
-      <td>${g.estado === 'Confirmado' ? g.asistentes : '—'}</td>
-      <td>${esc(g.alergias) || '—'}</td>
-      <td><div class="acts">
-        <button data-act="copy" data-code="${esc(g.codigo)}">Copiar link</button>
-        <a class="btn ghost" style="padding:5px 9px;font-size:12px;text-decoration:none" href="${wa}" target="_blank" rel="noreferrer">WhatsApp</a>
-        ${g.estado !== 'Pendiente' ? `<button class="ghost" data-act="reset" data-code="${esc(g.codigo)}">Reabrir</button>` : ''}
-        <button class="danger" data-act="del" data-code="${esc(g.codigo)}">Borrar</button>
-      </div></td></tr>`
-            }).join('') || '<tr><td colspan="6">Aún no hay invitados.</td></tr>'
-
+            renderRows()
             renderGallery()
             renderExtras()
+            renderFood()
 
             $('#photos').innerHTML = SLOTS.map((s) => {
                 const custom = data.fotos[s.slot]
@@ -494,20 +959,43 @@
             return isNaN(d) ? '' : d.toLocaleDateString('es-CO', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
         }
 
+        // Colores suaves para las tarjetas de deseos (según el nombre, siempre el mismo color por persona)
+        const WISH_COLORS = ['#788886', '#c98a7a', '#b79b5e', '#7f9bbf', '#9a7fa3', '#6fa38b', '#d49a6a', '#a3788b']
+        const colorOf = (s) => {
+            let h = 0
+            for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0
+            return WISH_COLORS[h % WISH_COLORS.length]
+        }
+        const initials = (s) => String(s).trim().split(/\s+/).slice(0, 2).map((w) => w[0] || '').join('').toUpperCase() || '♥'
+
         const renderExtras = () => {
-            const deseos = data.deseos || []
-            const canciones = data.canciones || []
+            // Si la respuesta no trae estos campos, el Apps Script publicado es una versión vieja
+            const sinSoporte = !Array.isArray(data.deseos) || !Array.isArray(data.canciones)
+            const deseos = Array.isArray(data.deseos) ? data.deseos : []
+            const canciones = Array.isArray(data.canciones) ? data.canciones : []
             $('#n-deseos').textContent = deseos.length ? `(${deseos.length})` : ''
             $('#n-canciones').textContent = canciones.length ? `(${canciones.length})` : ''
 
-            $('#wishes-list').innerHTML = deseos.map((w) => `<div class="card">
-      <strong>${esc(w.nombre)}</strong> <span class="muted" style="font-size:12px">· ${esc(fmtDate(w.fecha))}</span>
-      <p style="margin:8px 0 0;white-space:pre-wrap;line-height:1.6">${esc(w.mensaje)}</p></div>`).join('')
+            const aviso = sinSoporte
+                ? '<div class="warn">El Apps Script que responde no envía deseos ni canciones. En Apps Script ve a Implementar → Administrar implementaciones → editar → Versión: Nueva versión → Implementar.</div>'
+                : ''
+            $('#songs-warn').innerHTML = aviso
+            $('#wishes-warn').innerHTML = aviso
+            $('#wishes-count').textContent = deseos.length + (deseos.length === 1 ? ' mensaje' : ' mensajes')
+
+            $('#wishes-list').innerHTML = deseos.map((w, i) => `<article class="wish" style="--c:${colorOf(w.nombre)}">
+      <div class="wish-head">
+        <div class="avatar">${esc(initials(w.nombre))}</div>
+        <div><div class="wish-name">${esc(w.nombre)}</div><div class="wish-date">${esc(fmtDate(w.fecha))}</div></div>
+      </div>
+      <p class="wish-msg">${esc(w.mensaje)}</p>
+      <div class="wish-foot"><span class="wish-heart">♥</span><button class="ghost" data-wish="${i}" type="button">Copiar</button></div>
+    </article>`).join('')
                 || '<div class="card muted">Aún no hay deseos.</div>'
 
             $('#songs-rows').innerHTML = canciones.map((s, i) => `<tr>
-      <td>${i + 1}</td><td><strong>${esc(s.cancion)}</strong></td><td>${esc(s.artista)}</td>
-      <td>${esc(s.nombre)}</td><td>${esc(fmtDate(s.fecha))}</td></tr>`).join('')
+      <td data-label="#">${i + 1}</td><td data-label="Canción"><strong>${esc(s.cancion)}</strong></td><td data-label="Artista">${esc(s.artista)}</td>
+      <td data-label="Sugerida por">${esc(s.nombre)}</td><td data-label="Fecha">${esc(fmtDate(s.fecha))}</td></tr>`).join('')
                 || '<tr><td colspan="5">Aún no hay canciones sugeridas.</td></tr>'
         }
 
@@ -570,30 +1058,66 @@
             showLogin()
         })
 
-        // Entrada automática si hay una sesión guardada
-        ;(async () => {
-            const saved = loadSession()
-            if (!saved) return
-            pass = saved
-            try {
-                await refresh()
-                saveSession() // renueva los 30 días
-                showApp()
-            } catch (err) {
-                if (err.message === 'Clave incorrecta') { clearSession(); pass = ''; showLogin('La clave cambió. Vuelve a entrar.') }
-                else showLogin('No pudimos conectar. Revisa tu internet y recarga la página.')
-            }
-        })()
+            // Entrada automática si hay una sesión guardada
+            ; (async () => {
+                const saved = loadSession()
+                if (!saved) return
+                pass = saved
+                try {
+                    await refresh()
+                    saveSession() // renueva los 30 días
+                    showApp()
+                } catch (err) {
+                    if (err.message === 'Clave incorrecta') { clearSession(); pass = ''; showLogin('La clave cambió. Vuelve a entrar.') }
+                    else showLogin('No pudimos conectar. Revisa tu internet y recarga la página.')
+                }
+            })()
 
         document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => {
             document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x === b))
-            ;['inv', 'fotos', 'deseos', 'canciones'].forEach((t) => { $('#tab-' + t).hidden = b.dataset.tab !== t })
+                ;['inv', 'comida', 'fotos', 'deseos', 'canciones'].forEach((t) => { $('#tab-' + t).hidden = b.dataset.tab !== t })
+            b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' })
         }))
+
+        // ----- Buscador de invitados -----
+        $('#q').addEventListener('input', renderRows)
+        $('#f-estado').addEventListener('change', renderRows)
+
+        // ----- Comida: eventos -----
+        syncFoodInputs()
+        renderFood()
+        document.querySelectorAll('#tab-comida input').forEach((i) => i.addEventListener('input', () => {
+            food[FOOD_FIELDS[i.id]] = i.value
+            saveFood()
+            renderFood()
+        }))
+        $('#c-base').addEventListener('change', (e) => {
+            food.base = e.target.value
+            if (food.base === 'manual' && food.adultos === '') food.adultos = String(foodTotals('conf').adultos)
+            saveFood()
+            syncFoodInputs()
+            renderFood()
+        })
+
+        // ----- Deseos: copiar -----
+        const copyText = async (txt, ok) => {
+            try { await navigator.clipboard.writeText(txt); toast(ok) } catch { toast('No se pudo copiar') }
+        }
+        $('#wishes-list').addEventListener('click', (e) => {
+            const b = e.target.closest('button[data-wish]'); if (!b) return
+            const w = (data.deseos || [])[Number(b.dataset.wish)]
+            if (w) copyText(`${w.nombre}: ${w.mensaje}`, 'Deseo copiado')
+        })
+        $('#copy-wishes').addEventListener('click', () => {
+            const txt = (data.deseos || []).map((w) => `${w.nombre}: ${w.mensaje}`).join('\n\n')
+            if (!txt) return toast('Aún no hay deseos')
+            copyText(txt, 'Todos los deseos copiados')
+        })
 
         $('#copy-songs').addEventListener('click', async () => {
             const txt = (data.canciones || []).map((s) => `${s.cancion} — ${s.artista}`).join('\n')
             if (!txt) return toast('Aún no hay canciones')
-            try { await navigator.clipboard.writeText(txt); toast('Lista copiada') } catch { toast('No se pudo copiar') }
+            copyText(txt, 'Lista copiada')
         })
 
         $('#add-btn').addEventListener('click', async () => {
